@@ -821,11 +821,15 @@ export const definitions: Definition[] = [
     section: 7,
     term: "Monotone",
     definition: `\\text{A function $f : I \\to \\mathbb{R}$ on an interval $I \\subseteq \\mathbb{R}$ is} \\\\
-                 \\bullet\\ \\text{increasing if $\\forall x, y \\in I$ with $x < y$, $f(x) \\leq f(y)$.} \\\\
-                 \\bullet\\ \\text{decreasing if $\\forall x, y \\in I$ with $x < y$, $f(x) \\geq f(y)$.} \\\\
-                 \\bullet\\ \\text{strictly increasing if $\\forall x, y \\in I$ with $x < y$, $f(x) < f(y)$.} \\\\
-                 \\bullet\\ \\text{strictly decreasing if $\\forall x, y \\in I$ with $x < y$, $f(x) > f(y)$.} \\\\
-                 \\bullet\\ \\text{monotone if $f$ is any of the above.}`,
+                 \\text{a) increasing if $\\forall x, y \\in I$ with $x < y$, $f(x) \\leq f(y)$.} \\\\
+                 \\text{b) decreasing if $\\forall x, y \\in I$ with $x < y$, $f(x) \\geq f(y)$.} \\\\
+                 \\text{c) strictly increasing if $\\forall x, y \\in I$ with $x < y$, $f(x) < f(y)$.} \\\\
+                 \\text{d) strictly decreasing if $\\forall x, y \\in I$ with $x < y$, $f(x) > f(y)$.} \\\\
+                 \\text{e) monotone if $f$ is any of the above.} \\\\[1em]
+                 \\text{\\textit{Remark.} A strictly monotone function (c or d) is one-to-one} \\\\
+                 \\text{(injective), and hence a bijection onto its image.} \\\\
+                 \\text{As such, strictly monotone functions have an} \\\\
+                 \\text{inverse $f^{-1} : f(I) \\to I$.}`,
   },
   // Template:
   // {
