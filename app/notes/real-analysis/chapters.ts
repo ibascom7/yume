@@ -21,6 +21,10 @@ export const chapters: Chapter[] = [
       { number: 2, title: "Discontinuous Functions" },
       { number: 3, title: "Properties of Continuous Functions" },
       { number: 4, title: "Compactness and Extreme Values" },
+      { number: 5, title: "Uniform Continuity" },
+      { number: 6, title: "The Intermediate Value Theorem" },
+      { number: 7, title: "Monotone Functions" },
+      { number: 8, title: "Connected Sets" },
     ],
   },
 ];

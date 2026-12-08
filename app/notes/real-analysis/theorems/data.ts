@@ -1371,6 +1371,389 @@ export const theorems: Theorem[] = [
       },
     ],
   },
+  {
+    kind: "Proposition",
+    number: 28,
+    chapter: 5,
+    section: 5,
+    title: "Lipschitz Functions are Uniformly Continuous",
+    statement: `\\text{Every Lipschitz function is uniformly continuous.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 27|Lipschitz]] \\\\
+                  \\text{2) } [[definition 35|Uniformly continuous]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Let $f : S \\subseteq \\mathbb{R}^n \\to \\mathbb{R}^m$ be Lipschitz. That is, $\\exists C > 0$ s.t.} \\\\
+                  \\forall \\mathbf{x}, \\mathbf{y} \\in S,\\ \\lVert f(\\mathbf{x}) - f(\\mathbf{y}) \\rVert \\leq C \\lVert \\mathbf{x} - \\mathbf{y} \\rVert. \\\\[0.5em]
+                  \\text{WTS $\\forall \\varepsilon > 0$, $\\exists r > 0$, $\\forall \\mathbf{x}, \\mathbf{y} \\in S$,} \\\\
+                  \\lVert \\mathbf{x} - \\mathbf{y} \\rVert < r \\implies \\lVert f(\\mathbf{x}) - f(\\mathbf{y}) \\rVert < \\varepsilon. \\\\
+                  \\text{Let $\\varepsilon > 0$. Choose $r = \\frac{\\varepsilon}{C}$.} \\\\[0.5em]
+                  \\text{Take $\\mathbf{x}, \\mathbf{y} \\in S$ with $\\lVert \\mathbf{x} - \\mathbf{y} \\rVert < r$. Then} \\\\
+                  \\lVert f(\\mathbf{x}) - f(\\mathbf{y}) \\rVert \\leq C \\lVert \\mathbf{x} - \\mathbf{y} \\rVert < Cr = \\varepsilon. \\\\
+                  \\text{Hence $f$ is unif cts.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Corollary",
+    number: 29,
+    chapter: 5,
+    section: 5,
+    title: "Linear Maps are Uniformly Continuous",
+    statement: `\\text{Every linear transformation is uniformly continuous.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[theorem 21|Linear maps are Lipschitz]] \\\\
+                  \\text{2) } [[theorem 28|Proposition 5.5.4]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{By [[theorem 21|previous corollary]], linear maps are Lipschitz.} \\\\
+                  \\text{Hence, linear maps are unif cts by [[theorem 28|Prop 5.5.4]].} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Corollary",
+    number: 30,
+    chapter: 5,
+    section: 5,
+    title: "Bounded Derivative Implies Uniformly Continuous",
+    statement: `\\text{Every } f : [a, b] \\to \\mathbb{R} \\text{ with bounded derivative is Lipschitz,} \\\\
+                \\text{and thus, uniformly continuous.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 27|Lipschitz]] \\\\
+                  \\text{2) Mean Value Theorem (MVT)} \\\\
+                  \\text{3) } [[theorem 28|Proposition 5.5.4]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Since $f$ has bounded derivative, $\\exists M > 0$ s.t. $\\forall x \\in [a, b]$, $|f'(x)| \\leq M$.} \\\\
+                  \\text{Choose $x_1 < x_2$ with $x_1, x_2 \\in [a, b]$.} \\\\
+                  \\text{Since $f$ is differentiable on $[x_1, x_2]$, $f$ is cts on $[x_1, x_2]$, so MVT applies.} \\\\
+                  \\text{By MVT, $\\exists c \\in (x_1, x_2)$ s.t.} \\\\
+                  f'(c)(x_2 - x_1) = f(x_2) - f(x_1). \\\\
+                  \\text{Since $c \\in (x_1, x_2) \\subseteq [a, b]$, $|f'(c)| \\leq M$, so} \\\\
+                  |f(x_2) - f(x_1)| = |f'(c)| \\, |x_2 - x_1| \\leq M |x_2 - x_1|. \\\\
+                  \\text{Hence $f$ is Lipschitz.} \\\\
+                  \\text{By [[theorem 28|Prop 5.5.4]], $f$ is also unif cts.} \\ \\blacksquare`,
+      },
+    ],
+    examples: [
+      {
+        title: "1/x² on [a, b] with a > 0",
+        content: `\\text{Let $a > 0$. Consider $f : [a, b] \\to \\mathbb{R}$, $x \\mapsto \\frac{1}{x^2}$. Show that $f$ is unif cts.} \\\\[1em]
+                  \\text{\\textit{Proof.}} \\\\
+                  \\text{Note that $f'(x) = -2x^{-3}$. So} \\\\
+                  |f'(x)| = 2|x|^{-3} \\leq 2|a|^{-3}, \\\\
+                  \\text{and thus, $f$ is Lipschitz.} \\\\
+                  \\text{By corollary, $f$ is unif cts.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 31,
+    chapter: 5,
+    section: 5,
+    title: "Continuous on Compact Implies Uniformly Continuous",
+    statement: `\\text{Suppose } A \\subseteq \\mathbb{R}^n \\text{ is compact and } f : A \\to \\mathbb{R}^m \\text{ is continuous.} \\\\
+                \\text{Then } f \\text{ is uniformly continuous.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 35|Uniformly continuous]] \\\\
+                  \\text{2) } [[definition 19|Compact]] \\\\
+                  \\text{3) } [[theorem 4|Convergence via Norms]] \\\\
+                  \\text{4) } [[theorem 22|Theorem 5.3.1]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{BWOC suppose that $f$ is not unif cts. So} \\\\
+                  \\exists \\varepsilon > 0,\\ \\forall r > 0,\\ \\exists \\mathbf{x}, \\mathbf{y} \\in A, \\\\
+                  \\lVert \\mathbf{x} - \\mathbf{y} \\rVert < r \\text{ and } \\lVert f(\\mathbf{x}) - f(\\mathbf{y}) \\rVert \\geq \\varepsilon. \\\\
+                  \\text{Let $r = \\frac{1}{k}$ for $k \\in \\mathbb{N}$. So $\\exists \\mathbf{x}_k, \\mathbf{y}_k \\in A$ s.t.} \\\\
+                  \\lVert \\mathbf{x}_k - \\mathbf{y}_k \\rVert < \\tfrac{1}{k} \\text{ and } \\lVert f(\\mathbf{x}_k) - f(\\mathbf{y}_k) \\rVert \\geq \\varepsilon. \\\\
+                  \\text{In particular, by squeeze thm, $\\lim_{k \\to \\infty} \\lVert \\mathbf{x}_k - \\mathbf{y}_k \\rVert = 0$,} \\\\
+                  \\text{and so, $\\lim_{k \\to \\infty} (\\mathbf{x}_k - \\mathbf{y}_k) = \\mathbf{0}$ by [[theorem 4|lemma]].} \\\\
+                  \\text{By cptness of $A$, since $(\\mathbf{y}_k) \\subseteq A$, $\\exists (\\mathbf{y}_{k_j})$ s.t. $\\mathbf{y}_{k_j} \\to \\mathbf{a} \\in A$.} \\\\
+                  \\text{Observe} \\\\
+                  \\begin{aligned}
+                    \\lim_{j \\to \\infty} \\mathbf{x}_{k_j} &= \\lim_{j \\to \\infty} \\big( (\\mathbf{x}_{k_j} - \\mathbf{y}_{k_j}) + \\mathbf{y}_{k_j} \\big) \\\\
+                    &= \\lim_{j \\to \\infty} (\\mathbf{x}_{k_j} - \\mathbf{y}_{k_j}) + \\lim_{j \\to \\infty} \\mathbf{y}_{k_j} \\\\
+                    &= \\mathbf{0} + \\mathbf{a} \\\\
+                    &= \\mathbf{a}.
+                  \\end{aligned} \\\\
+                  \\text{So $\\mathbf{x}_{k_j} \\to \\mathbf{a}$ and $\\mathbf{y}_{k_j} \\to \\mathbf{a}$.} \\\\
+                  \\text{Since $f$ is cts, $f(\\mathbf{x}_{k_j}) \\to f(\\mathbf{a})$ and $f(\\mathbf{y}_{k_j}) \\to f(\\mathbf{a})$ ([[theorem 22|Thm 5.3.1]]).} \\\\
+                  \\text{So $\\lim_{j \\to \\infty} f(\\mathbf{x}_{k_j}) = f(\\mathbf{a}) = \\lim_{j \\to \\infty} f(\\mathbf{y}_{k_j})$.} \\\\
+                  \\text{Therefore, $\\lim_{j \\to \\infty} (f(\\mathbf{x}_{k_j}) - f(\\mathbf{y}_{k_j})) = \\mathbf{0}$, but} \\\\
+                  \\lVert f(\\mathbf{x}_{k_j}) - f(\\mathbf{y}_{k_j}) \\rVert \\geq \\varepsilon, \\\\
+                  \\text{which is a contradiction.} \\\\
+                  \\text{Hence, $f$ is unif cts.} \\ \\blacksquare`,
+      },
+    ],
+    examples: [
+      {
+        title: "Continuous on [a, b]",
+        content: `\\text{If $f$ is cts on $[a, b]$, then $f$ is unif cts on $[a, b]$.} \\\\
+                  \\text{In particular $f : [a, b] \\to \\mathbb{R}$, $x \\mapsto x^2$, is cts, and thus unif cts.} \\\\
+                  \\text{(Compare with [[definition 35|$x^2$ on $\\mathbb{R}$]], which is not unif cts.)}`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 32,
+    chapter: 5,
+    section: 5,
+    title: "Uniformly Continuous Maps Preserve Cauchy Sequences",
+    statement: `\\text{Let } S \\subseteq \\mathbb{R}^n, \\ f : S \\to \\mathbb{R}^m \\text{ uniformly continuous.} \\\\
+                \\text{If } (\\mathbf{s}_k) \\subseteq S \\text{ is a Cauchy sequence, then } (f(\\mathbf{s}_k)) \\text{ is a Cauchy sequence.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 35|Uniformly continuous]] \\\\
+                  \\text{2) } [[definition 10|Cauchy sequence]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Let $\\varepsilon > 0$. Since $f$ is unif cts, $\\exists r > 0$ s.t. $\\forall \\mathbf{x}, \\mathbf{y} \\in S$,} \\\\
+                  \\lVert \\mathbf{x} - \\mathbf{y} \\rVert < r \\implies \\lVert f(\\mathbf{x}) - f(\\mathbf{y}) \\rVert < \\varepsilon. \\\\
+                  \\text{Since $(\\mathbf{s}_k)$ is Cauchy, $\\exists N \\in \\mathbb{N}$ s.t. $\\forall k, l \\geq N$, $\\lVert \\mathbf{s}_k - \\mathbf{s}_l \\rVert < r$.} \\\\
+                  \\text{Now let $k, l \\geq N$.} \\\\
+                  \\text{Since $f$ is unif cts and $\\lVert \\mathbf{s}_k - \\mathbf{s}_l \\rVert < r$, $\\lVert f(\\mathbf{s}_k) - f(\\mathbf{s}_l) \\rVert < \\varepsilon$.} \\\\
+                  \\text{Hence $(f(\\mathbf{s}_k))$ is Cauchy.} \\ \\blacksquare`,
+      },
+    ],
+    examples: [
+      {
+        title: "Why only continuity is not enough: 1/x² on (0, 1)",
+        content: `\\text{Show $f : (0, 1) \\to \\mathbb{R}$, $x \\mapsto \\frac{1}{x^2}$, is not unif cts on $(0, 1)$.} \\\\[1em]
+                  \\text{\\textit{Proof.}} \\\\
+                  \\text{Consider $s_k = \\frac{1}{k}$ for $k \\in \\mathbb{N}$, $k \\geq 2$, s.t. $(s_k) \\subseteq (0, 1)$.} \\\\
+                  \\text{Let $\\varepsilon > 0$.} \\\\[0.5em]
+                  \\text{[Scratch.} \\\\
+                  |s_k - s_l| = \\left| \\tfrac{1}{k} - \\tfrac{1}{l} \\right| = \\left| \\tfrac{1}{k} + \\tfrac{-1}{l} \\right| \\overset{(\\Delta \\text{ ineq})}{\\leq} \\left| \\tfrac{1}{k} \\right| + \\left| \\tfrac{-1}{l} \\right| = \\tfrac{1}{k} + \\tfrac{1}{l} < \\varepsilon\\,? \\\\
+                  \\text{Need $\\frac{1}{k} < \\frac{\\varepsilon}{2}$ and $\\frac{1}{l} < \\frac{\\varepsilon}{2}$ $\\iff$ $k > \\frac{2}{\\varepsilon}$ and $l > \\frac{2}{\\varepsilon}$.]} \\\\[0.5em]
+                  \\text{Choose $N > \\frac{2}{\\varepsilon} > 0$ using Archimedean Principle.} \\\\
+                  \\text{Then for all $k, l \\geq N$,} \\\\
+                  \\begin{aligned}
+                    |s_k - s_l| = \\left| \\tfrac{1}{k} - \\tfrac{1}{l} \\right| &\\overset{(\\Delta \\text{ ineq})}{\\leq} \\tfrac{1}{k} + \\tfrac{1}{l} \\\\
+                    &\\leq \\tfrac{1}{N} + \\tfrac{1}{N} \\\\
+                    &< \\tfrac{1}{2/\\varepsilon} + \\tfrac{1}{2/\\varepsilon} = \\tfrac{\\varepsilon}{2} + \\tfrac{\\varepsilon}{2} = \\varepsilon.
+                  \\end{aligned} \\\\
+                  \\text{So $(s_k)$ is Cauchy.} \\\\
+                  \\text{However, $f(s_k) = k^2$ for $k \\in \\mathbb{N}$, is unbounded and thus not Cauchy.} \\\\
+                  \\text{Hence $f$ is not unif cts by contrapositive of the thm.} \\ \\blacksquare`,
+      },
+      {
+        title: "sin(1/x) on (0, 1]",
+        content: `\\text{Define $f : (0, 1] \\to \\mathbb{R}$ by $f(x) = \\sin(\\frac{1}{x})$. Show $f$ is not unif cts.} \\\\[1em]
+                  \\text{\\textit{Proof (by definition).}} \\\\
+                  \\text{WTS} \\\\
+                  \\exists \\varepsilon > 0,\\ \\forall r > 0,\\ \\exists x, y \\in (0, 1],\\ |x - y| < r \\text{ and } |f(x) - f(y)| \\geq \\varepsilon. \\\\
+                  \\text{Choose $\\varepsilon = 1$. Let $r > 0$. By AP, choose $k \\in \\mathbb{N}$ with $\\frac{1}{k} < r$. Choose} \\\\
+                  x = x_k = \\frac{1}{2k\\pi + \\pi/2} \\quad \\text{and} \\quad y = y_k = \\frac{1}{2k\\pi - \\pi/2}. \\\\ \\ \\\\
+                  \\text{First, we check $x, y \\in (0, 1]$ $\\forall k \\in \\mathbb{N}$.} \\\\
+                  \\text{For $k \\geq 1$, } 2k\\pi + \\tfrac{\\pi}{2} > 2k\\pi - \\tfrac{\\pi}{2} \\geq \\tfrac{3\\pi}{2} > 1. \\\\
+                  \\text{So $0 < x < y < 1$.} \\\\ \\ \\\\
+                  \\text{Now need to check $|x - y| < r$.} \\\\
+                  \\text{Since $0 < x < y$, $|x - y| = y - x < y = \\frac{1}{2k\\pi - \\pi/2}$.} \\\\
+                  \\text{Since $k \\geq 1$, $\\frac{\\pi}{2k} \\leq \\frac{\\pi}{2}$. So} \\\\
+                  \\frac{1}{2k\\pi - \\pi/2} = \\frac{1}{k(2\\pi - \\frac{\\pi}{2k})} \\leq \\frac{1}{k(2\\pi - \\frac{\\pi}{2})} < \\frac{1}{k} < r. \\\\
+                  \\text{So $|x - y| < \\frac{1}{k} < r$.} \\\\ \\ \\\\
+                  \\text{Finally, we show $|f(x) - f(y)| \\geq \\varepsilon$.} \\\\
+                  f(x) = \\sin(2k\\pi + \\tfrac{\\pi}{2}) = 1 \\quad \\text{and} \\quad f(y) = \\sin(2k\\pi - \\tfrac{\\pi}{2}) = -1. \\\\
+                  \\text{So $|f(x) - f(y)| = |1 - (-1)| = 2 \\geq 1 = \\varepsilon$.} \\\\ \\ \\\\
+                  \\text{We found $\\varepsilon > 0$ s.t. every $r > 0$ has $x, y \\in (0, 1]$ with $|x - y| < r$} \\\\
+                  \\text{but $|f(x) - f(y)| \\geq \\varepsilon$. Thus $f$ is not unif cts.} \\ \\blacksquare \\\\[1.5em]
+                  \\text{\\textit{Proof (by Thm).}} \\\\
+                  \\text{WTS $\\exists (s_k) \\subseteq S$ Cauchy s.t. $f(s_k)$ not Cauchy.} \\\\
+                  \\text{Consider $s_k = \\frac{1}{k\\pi + \\pi/2}$ with $k \\in \\mathbb{N}$.} \\\\ \\ \\\\
+                  \\text{First, we check $(s_k)$ is Cauchy.} \\\\
+                  \\text{For $k \\geq 1$,} \\\\
+                  \\frac{1}{k\\pi + \\pi/2} < \\frac{1}{k\\pi} < \\frac{1}{k}. \\\\
+                  \\text{Note for $k \\geq 1$, $\\frac{1}{k\\pi + \\pi/2} > 0$. Since for $k \\geq 1$,} \\\\
+                  0 < \\frac{1}{k\\pi + \\pi/2} < \\frac{1}{k}, \\quad \\lim_{k \\to \\infty} \\frac{1}{k} = 0, \\quad \\lim_{k \\to \\infty} 0 = 0, \\\\
+                  \\text{we get $\\lim_{k \\to \\infty} \\frac{1}{k\\pi + \\pi/2} = 0$ by squeeze thm.} \\\\
+                  \\text{Since $s_k$ converges to $0$, $s_k$ is Cauchy by [[theorem 6|Lemma]].} \\\\ \\ \\\\
+                  \\text{Now we check $f(s_k)$ is not Cauchy.} \\\\
+                  \\text{For $k \\in \\mathbb{N}$,} \\\\
+                  f(s_k) = \\sin(k\\pi + \\tfrac{\\pi}{2}) = (-1)^k. \\\\
+                  \\text{Choose $\\varepsilon = 1$. Let $N \\in \\mathbb{N}$. For $k = N$ and $l = N + 1$, we have} \\\\
+                  |f(s_k) - f(s_l)| = 2 \\geq 1 = \\varepsilon. \\\\
+                  \\text{So $f(s_k)$ is not Cauchy.} \\\\ \\ \\\\
+                  \\text{The thm says if $f$ unif cts and $(s_k) \\subseteq S$ is Cauchy, then $f(s_k)$ is Cauchy.} \\\\
+                  \\text{We have shown $(s_k)$ is Cauchy and $f(s_k)$ is not Cauchy,} \\\\
+                  \\text{so by contraposition we conclude that $f$ is not unif cts.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 33,
+    chapter: 5,
+    section: 5,
+    title: "Continuous Extension Theorem",
+    statement: `\\text{A function } f : (a, b) \\to \\mathbb{R} \\text{ is uniformly continuous iff } f \\text{ can be} \\\\
+                \\text{extended to a continuous function } \\tilde{f} \\text{ on } [a, b].`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 36|Extension]] \\\\
+                  \\text{2) } [[definition 35|Uniformly continuous]] \\\\
+                  \\text{3) } [[theorem 31|Cts on cpt ⇒ unif cts]] \\\\
+                  \\text{4) } [[theorem 32|Unif cts preserves Cauchy]] \\\\
+                  \\text{5) } [[theorem 6|Convergent ⇒ Cauchy]]\\text{, } [[theorem 7|completeness]] \\\\
+                  \\text{6) } [[theorem 22|Theorem 5.3.1]]`,
+      },
+      {
+        title: "Proof of (⇐)",
+        content: `\\text{Suppose $f$ can be extended to a cts function $\\tilde{f}$ on $[a, b]$.} \\\\
+                  \\text{Then since $[a, b]$ cpt and $\\tilde{f}$ cts, $\\tilde{f}$ unif cts by [[theorem 31|a previous thm]].} \\\\
+                  \\text{Hence, $f$ is unif cts on $(a, b)$.} \\ \\blacksquare`,
+      },
+      {
+        title: "Proof of (⇒)",
+        content: `\\text{Suppose $f$ is unif cts on $(a, b)$.} \\\\
+                  \\text{Want to define $\\tilde{f}(a)$ and $\\tilde{f}(b)$ s.t. $\\tilde{f}$ is cts on $[a, b]$.} \\\\
+                  \\text{That is, WTS for $(x_k), (y_k) \\subseteq (a, b)$ with $\\lim_{k \\to \\infty} x_k = a$ and} \\\\
+                  \\text{$\\lim_{k \\to \\infty} y_k = b$, we have unique limits} \\\\
+                  \\lim_{k \\to \\infty} f(x_k) =: \\tilde{f}(a) \\quad \\text{and} \\quad \\lim_{k \\to \\infty} f(y_k) =: \\tilde{f}(b). \\\\
+                  \\text{Let $(x_k), (y_k) \\subseteq (a, b)$ s.t. $\\lim_{k \\to \\infty} x_k = a$ and $\\lim_{k \\to \\infty} y_k = b$.} \\\\ \\ \\\\
+                  \\text{First we check $f(x_k)$ converges.} \\\\
+                  \\text{Since $(x_k)$ converges, $(x_k)$ is [[theorem 6|Cauchy]].} \\\\
+                  \\text{So $f(x_k)$ is Cauchy because $f$ is [[theorem 32|unif cts]].} \\\\
+                  \\text{Therefore, $f(x_k)$ converges by [[theorem 7|completeness]] of $\\mathbb{R}$.} \\\\
+                  \\text{Similarly, we conclude $f(y_k)$ converges.} \\\\ \\ \\\\
+                  \\text{Second we check the limit does not depend on the sequence, so that} \\\\
+                  \\text{$\\tilde{f}(a)$ will be well-defined.} \\\\
+                  \\text{If $\\exists (a_k) \\subseteq (a, b)$ s.t. $\\lim_{k \\to \\infty} a_k = a = \\lim_{k \\to \\infty} x_k$, then} \\\\
+                  \\text{WTS $\\lim_{k \\to \\infty} f(a_k) = \\lim_{k \\to \\infty} f(x_k)$. Define} \\\\
+                  u_k = \\begin{cases} x_k, & k \\text{ is even}, \\\\ a_k, & k \\text{ is odd}. \\end{cases} \\\\
+                  \\text{Then $\\lim_{k \\to \\infty} u_k = a$. By our first check, $(f(u_k))$ converges.} \\\\
+                  \\text{Since every subsequence of a convergent sequence converges to the} \\\\
+                  \\text{same limit,} \\\\
+                  \\lim_{k \\to \\infty} f(x_k) = \\lim_{k \\to \\infty} f(a_k) = \\lim_{k \\to \\infty} f(u_k). \\\\
+                  \\text{So $\\lim_{k \\to \\infty} f(x_k)$ doesn't depend on the choice of $(x_k)$.} \\\\
+                  \\text{Similarly for $\\lim_{k \\to \\infty} f(y_k)$.} \\\\ \\ \\\\
+                  \\text{Define $\\tilde{f}(a) := \\lim_{k \\to \\infty} f(x_k)$ and $\\tilde{f}(b) := \\lim_{k \\to \\infty} f(y_k)$.} \\\\ \\ \\\\
+                  \\text{Now check $\\tilde{f}$ is cts on $[a, b]$.} \\\\
+                  \\text{On $(a, b)$, $\\tilde{f} = f$ is cts since [[definition 35|unif cts implies cts]].} \\\\
+                  \\text{At $a$: let $(x_k) \\subseteq [a, b]$ with $x_k \\to a$. The terms with $x_k = a$ have} \\\\
+                  \\text{$\\tilde{f}(x_k) = \\tilde{f}(a)$, and the terms in $(a, b)$ have $f(x_k) \\to \\tilde{f}(a)$ by} \\\\
+                  \\text{the second check. So $\\tilde{f}(x_k) \\to \\tilde{f}(a)$, and $\\tilde{f}$ is cts at $a$ by} \\\\
+                  \\text{[[theorem 22|Thm 5.3.1]]. Similarly, $\\tilde{f}$ is cts at $b$.} \\\\
+                  \\text{Thus, $\\tilde{f}$ is cts on $[a, b]$.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 34,
+    chapter: 5,
+    section: 6,
+    title: "Intermediate Value Theorem (IVT)",
+    statement: `\\text{Let } f : [a, b] \\to \\mathbb{R} \\text{ be continuous and let } z \\in \\mathbb{R} \\text{ s.t. } f(a) < z < f(b). \\\\
+                \\text{Then } \\exists c \\in (a, b) \\text{ s.t. } f(c) = z.`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) Completeness of $\\mathbb{R}$ (least upper bound property)} \\\\
+                  \\text{2) } [[theorem 22|Theorem 5.3.1]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Define } A := \\{ x \\in [a, b] : f(x) < z \\}. \\\\ \\ \\\\
+                  \\text{Note $A$ is nonempty because $f(a) < z$ by assumption, so $a \\in A$.} \\\\
+                  \\text{Also $A \\subseteq [a, b]$ so $b$ is an upper bound of $A$.} \\\\
+                  \\text{So by completeness, $\\exists c := \\sup A \\in [a, b]$.} \\\\
+                  \\text{We proceed to check $f(c) = z$.} \\\\ \\ \\\\
+                  \\text{First we show $f(c) \\leq z$.} \\\\
+                  \\text{Since $c = \\sup A$, $\\forall k \\in \\mathbb{N}$, $\\exists a_k \\in A$ with $c - \\frac{1}{k} < a_k \\leq c$.} \\\\
+                  \\text{By squeeze thm, $a_k \\to c$. So by sequential characterization of cty} \\\\
+                  \\text{([[theorem 22|Thm 5.3.1]]), $f(c) = \\lim_{k \\to \\infty} f(a_k)$.} \\\\
+                  \\text{Since $a_k \\in A = \\{x : f(x) < z\\}$, $\\forall k \\in \\mathbb{N}$, $f(a_k) < z$. So} \\\\
+                  f(c) = \\lim_{k \\to \\infty} f(a_k) \\leq z. \\\\ \\ \\\\
+                  \\text{Now we show $f(c) \\geq z$.} \\\\
+                  \\text{Since $f(c) \\leq z < f(b)$, $c \\neq b$, and so $c < b$.} \\\\
+                  \\text{Choose any $(b_k)$ with $c < b_k \\leq b$ and $\\lim_{k \\to \\infty} b_k = c$ (e.g. $b_k = c + \\frac{b - c}{k}$).} \\\\
+                  \\text{Since $c = \\sup A$ and $b_k > c$, $b_k \\notin A$, so $f(b_k) \\geq z$ for $k \\in \\mathbb{N}$.} \\\\
+                  \\text{By sequential characterization of cty,} \\\\
+                  f(c) = \\lim_{k \\to \\infty} f(b_k) \\geq z. \\\\ \\ \\\\
+                  \\text{So $f(c) = z$. Since $f(a) < z < f(b)$, $c \\neq a$ and $c \\neq b$.} \\\\
+                  \\text{Thus, $\\exists c \\in (a, b)$ s.t. $f(c) = z$.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Corollary",
+    number: 35,
+    chapter: 5,
+    section: 6,
+    title: "Continuous Image of [a, b] is a Closed Interval",
+    statement: `\\text{If } f : [a, b] \\to \\mathbb{R} \\text{ is continuous, then } f([a, b]) \\text{ is a closed interval.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[theorem 26|Theorem 5.4.3]] \\\\
+                  \\text{2) } [[theorem 17|Heine–Borel]] \\\\
+                  \\text{3) } [[theorem 27|Extreme Value Theorem]] \\\\
+                  \\text{4) } [[theorem 34|Intermediate Value Theorem]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{$f$ is cts and $[a, b]$ is cpt, so $f([a, b])$ is cpt ([[theorem 26|Thm 5.4.3]]).} \\\\
+                  \\text{By [[theorem 17|Heine–Borel]], $f([a, b])$ is closed and bounded.} \\\\ \\ \\\\
+                  \\text{We proceed to show $f([a, b])$ is an interval.} \\\\
+                  \\text{By [[theorem 27|EVT]], $\\exists c, d \\in [a, b]$ s.t.} \\\\
+                  f(c) = m := \\inf_{x \\in [a, b]} f(x) \\quad \\text{and} \\quad f(d) = M := \\sup_{x \\in [a, b]} f(x). \\\\
+                  \\text{So $f([a, b]) \\subseteq [m, M]$, and $m, M \\in f([a, b])$.} \\\\ \\ \\\\
+                  \\text{WLOG $c < d$ (if $d < c$, apply the same argument to $-f$).} \\\\
+                  \\text{Let $z \\in (m, M)$. Then $f(c) = m < z < M = f(d)$ and $f$ is cts on $[c, d]$,} \\\\
+                  \\text{so [[theorem 34|IVT]] applies. Therefore $\\exists x \\in (c, d)$ s.t. $f(x) = z$.} \\\\
+                  \\text{So every point of $[m, M]$ is in $f([a, b])$.} \\\\
+                  \\text{Hence $f([a, b]) = [m, M]$.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Corollary",
+    number: 36,
+    chapter: 5,
+    section: 6,
+    title: "IVT Along a Path",
+    statement: `\\text{Suppose } S \\subseteq \\mathbb{R}^n \\text{ and } f : S \\to \\mathbb{R} \\text{ is continuous.} \\\\
+                \\text{If there is a path from } \\mathbf{a} \\in S \\text{ to } \\mathbf{b} \\in S \\\\
+                \\text{and } z \\in \\mathbb{R} \\text{ s.t. } f(\\mathbf{a}) < z < f(\\mathbf{b}), \\\\
+                \\text{then there is a point } \\mathbf{c} \\text{ on the path s.t. } f(\\mathbf{c}) = z.`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 37|Path]] \\\\
+                  \\text{2) } [[theorem 25|Compositions of continuous functions]] \\\\
+                  \\text{3) } [[theorem 34|Intermediate Value Theorem]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Let $\\gamma([0, 1])$ be a [[definition 37|path]] from $\\mathbf{a}$ to $\\mathbf{b}$. That is,} \\\\
+                  \\text{$\\gamma : [0, 1] \\to S$ is cts with $\\gamma(0) = \\mathbf{a}$ and $\\gamma(1) = \\mathbf{b}$.} \\\\
+                  \\text{Consider $g = f \\circ \\gamma : [0, 1] \\to \\mathbb{R}$.} \\\\
+                  \\text{Note $g$ is cts as a [[theorem 25|composition of cts functions]] and} \\\\
+                  g(0) = f(\\gamma(0)) = f(\\mathbf{a}) < z < f(\\mathbf{b}) = f(\\gamma(1)) = g(1). \\\\
+                  \\text{So by [[theorem 34|IVT]], $\\exists x \\in (0, 1)$ s.t. $g(x) = z$, which implies $f(\\gamma(x)) = z$.} \\\\
+                  \\text{Denote $\\mathbf{c} := \\gamma(x)$. Then $\\mathbf{c}$ is on the path from $\\mathbf{a}$ to $\\mathbf{b}$} \\\\
+                  \\text{and $f(\\mathbf{c}) = z$.} \\ \\blacksquare`,
+      },
+    ],
+  },
   // Template:
   // {
   //   kind: "Lemma", // optional: "Theorem" (default), "Lemma", "Corollary", or "Proposition"

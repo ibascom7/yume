@@ -624,7 +624,9 @@ export const definitions: Definition[] = [
                  \\text{In this case we write } \\lim_{x \\to a^-} f(x) = L. \\\\[1em]
                  \\text{Note if $a < x < a + r$ and $a - r < x < a$, then} \\\\
                  x \\in (a - r, a) \\cup (a, a + r) \\iff 0 < |x - a| < r. \\\\
-                 \\text{So } \\lim_{x \\to a} f(x) = L \\text{ iff } \\lim_{x \\to a^-} f(x) = L = \\lim_{x \\to a^+} f(x).`,
+                 \\text{So } \\lim_{x \\to a} f(x) = L \\text{ iff } \\lim_{x \\to a^-} f(x) = L = \\lim_{x \\to a^+} f(x). \\\\[1em]
+                 \\text{We may also write} \\\\
+                 f(c^-) := \\lim_{x \\to c^-} f(x), \\qquad f(c^+) := \\lim_{x \\to c^+} f(x).`,
   },
   {
     number: 30,
@@ -724,6 +726,94 @@ export const definitions: Definition[] = [
     definition: `\\text{Let $S \\subseteq \\mathbb{R}^n$, $T \\subseteq \\mathbb{R}^m$, $f : S \\to T$, $g : T \\to \\mathbb{R}^\\ell$.} \\\\
                  \\text{The composition $g \\circ f$ is the function} \\\\
                  g \\circ f : S \\to \\mathbb{R}^\\ell, \\quad (g \\circ f)(\\mathbf{x}) = g(f(\\mathbf{x})).`,
+  },
+  {
+    number: 35,
+    chapter: 5,
+    section: 5,
+    term: "Uniformly Continuous",
+    definition: `\\text{Let $S \\subseteq \\mathbb{R}^n$. A function $f : S \\to \\mathbb{R}^m$ is uniformly continuous} \\\\
+                 \\text{(unif cts) if} \\\\
+                 \\forall \\varepsilon > 0,\\ \\exists r > 0,\\ \\forall \\mathbf{x}, \\mathbf{y} \\in S, \\\\
+                 \\lVert \\mathbf{x} - \\mathbf{y} \\rVert < r \\implies \\lVert f(\\mathbf{x}) - f(\\mathbf{y}) \\rVert < \\varepsilon.`,
+    examples: [
+      {
+        title: "Remark (a): unif cts ⇒ cts",
+        content: `\\text{Since our choice of $r$ is not dependent on $\\mathbf{y}$, uniform cty} \\\\
+                  \\text{implies [[definition 24|cty]].} \\\\[1em]
+                  \\text{\\textit{Proof.}} \\\\
+                  \\text{Suppose $f : S \\subseteq \\mathbb{R}^n \\to \\mathbb{R}^m$ is unif cts. Then} \\\\
+                  \\forall \\varepsilon > 0,\\ \\exists r > 0,\\ \\forall \\mathbf{x}, \\mathbf{y} \\in S, \\\\
+                  \\lVert \\mathbf{x} - \\mathbf{y} \\rVert < r \\implies \\lVert f(\\mathbf{x}) - f(\\mathbf{y}) \\rVert < \\varepsilon. \\\\
+                  \\text{Let $\\mathbf{a} \\in S$. Let $\\varepsilon > 0$ and choose $r > 0$ satisfying $f$ unif cts.} \\\\
+                  \\text{Then taking $\\mathbf{y} = \\mathbf{a}$, $\\forall \\mathbf{x} \\in S$,} \\\\
+                  \\lVert \\mathbf{x} - \\mathbf{a} \\rVert < r \\implies \\lVert f(\\mathbf{x}) - f(\\mathbf{a}) \\rVert < \\varepsilon. \\\\
+                  \\text{Therefore, $f$ is cts.} \\ \\blacksquare`,
+      },
+      {
+        title: "Remark (b): not unif cts at a point",
+        content: `\\text{$f$ can't be unif cts at a point.} \\\\[1em]
+                  \\text{\\textit{Why.}} \\\\
+                  \\text{If we fix $\\mathbf{a} \\in S$ (i.e. take $\\mathbf{y} = \\mathbf{a}$), the condition becomes} \\\\
+                  \\forall \\varepsilon > 0,\\ \\exists r > 0,\\ \\forall \\mathbf{x} \\in S,\\ \\lVert \\mathbf{x} - \\mathbf{a} \\rVert < r \\implies \\lVert f(\\mathbf{x}) - f(\\mathbf{a}) \\rVert < \\varepsilon, \\\\
+                  \\text{which is exactly [[definition 23|cty at $\\mathbf{a}$]]. So $f$ is only cts.} \\\\
+                  \\text{The word "uniform" only adds something when $\\mathbf{y}$ ranges over all} \\\\
+                  \\text{of $S$, so unif cty is a property of $f$ on a set, not at a point.}`,
+      },
+      {
+        title: "Non-example: x² on ℝ",
+        content: `\\text{$f : \\mathbb{R} \\to \\mathbb{R}$, $x \\mapsto x^2$, is not unif cts on $\\mathbb{R}$.} \\\\[1em]
+                  \\text{\\textit{Proof.}} \\\\
+                  \\text{WTS} \\\\
+                  \\exists \\varepsilon > 0,\\ \\forall r > 0,\\ \\exists x, y \\in \\mathbb{R},\\ |x - y| < r \\text{ and } |f(x) - f(y)| \\geq \\varepsilon. \\\\
+                  \\text{Choose $\\varepsilon = 1$. Let $r > 0$.} \\\\
+                  \\text{Choose some $k \\in \\mathbb{N}$ s.t. $k > \\frac{1}{r}$ by Archimedean Property.} \\\\
+                  \\text{Let $x = k + \\frac{1}{k}$ and $y = k$. Therefore,} \\\\
+                  |x - y| = \\left| k + \\tfrac{1}{k} - k \\right| = \\tfrac{1}{k} < r, \\text{ by construction.} \\\\
+                  \\text{Also,} \\\\
+                  |f(x) - f(y)| = \\left| k^2 + 2 + \\tfrac{1}{k^2} - k^2 \\right| = 2 + \\tfrac{1}{k^2} \\geq 2 > \\varepsilon = 1. \\\\
+                  \\text{Hence, $f$ is not unif cts.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    number: 36,
+    chapter: 5,
+    section: 5,
+    term: "Extension",
+    definition: `\\text{A function $\\tilde{f}$ is an extension of $f$ if} \\\\
+                 \\text{a) } \\mathrm{Dom}(f) \\subseteq \\mathrm{Dom}(\\tilde{f}), \\\\
+                 \\text{b) } \\forall x \\in \\mathrm{Dom}(f),\\ \\tilde{f}(x) = f(x).`,
+    examples: [
+      {
+        title: "Extending x sin(1/x) to 0",
+        content: `\\text{Consider $f : (0, \\infty) \\to \\mathbb{R}$, $x \\mapsto x \\sin(\\frac{1}{x})$. Define} \\\\
+                  \\tilde{f} : [0, \\infty) \\to \\mathbb{R}, \\quad \\tilde{f}(x) = \\begin{cases} f(x), & x \\in (0, \\infty) \\\\ 0, & x = 0. \\end{cases}`,
+      },
+    ],
+  },
+  {
+    number: 37,
+    chapter: 5,
+    section: 6,
+    term: "Path",
+    definition: `\\text{A path in $S \\subseteq \\mathbb{R}^n$ from $\\mathbf{a} \\in S$ to $\\mathbf{b} \\in S$ is the image of a} \\\\
+                 \\text{[[definition 24|cts]] function $\\gamma : [0, 1] \\to S$ with $\\gamma(0) = \\mathbf{a}$ and $\\gamma(1) = \\mathbf{b}$.}`,
+    examples: [
+      {
+        title: "Line segment from (0, 0) to (1, 1)",
+        content: `\\text{$\\gamma : [0, 1] \\to \\mathbb{R}^2$ given by $\\gamma(t) = (t, t)$ is a path in $S = \\mathbb{R}^2$} \\\\
+                  \\text{from $\\mathbf{a} = (0, 0)$ to $\\mathbf{b} = (1, 1)$.} \\\\
+                  \\text{That is, $\\gamma([0, 1])$ is a path from $\\mathbf{a}$ to $\\mathbf{b}$.} \\\\
+                  \\text{This is because $\\gamma(0) = (0, 0) = \\mathbf{a}$, $\\gamma(1) = (1, 1) = \\mathbf{b}$, and $\\gamma$ is cts.}`,
+      },
+      {
+        title: "Parabola from (0, 0) to (1, 1)",
+        content: `\\text{Take $S = \\mathbb{R}^2$ and $\\gamma : [0, 1] \\to \\mathbb{R}^2$ given by $\\gamma(t) = (t, t^2)$.} \\\\
+                  \\text{$\\gamma(0) = (0, 0) = \\mathbf{a}$, $\\gamma(1) = (1, 1) = \\mathbf{b}$, and $\\gamma$ is cts.} \\\\
+                  \\text{So $\\gamma([0, 1])$ is a path from $\\mathbf{a}$ to $\\mathbf{b}$.}`,
+      },
+    ],
   },
   // Template:
   // {
