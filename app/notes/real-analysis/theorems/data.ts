@@ -1893,11 +1893,12 @@ export const theorems: Theorem[] = [
                   \\text{Let $x < y$ in $[a, b]$ and choose $t \\in (x, y)$.} \\\\
                   \\text{Since $f$ is increasing, $f(x^+) \\leq f(t) \\leq f(y^-)$.} \\\\
                   \\text{So for any $x_1 < x_2 < \\cdots < x_m$ in $[a, b]$,} \\\\
-                  \\begin{aligned} f(a) &\\leq f(x_1^-) \\leq f(x_1^+) \\leq f(x_2^-) \\leq f(x_2^+) \\leq \\cdots \\\\
-                  &\\leq f(x_m^-) \\leq f(x_m^+) \\leq f(b). \\end{aligned} \\\\
+                  f(a) \\leq f(x_1^-) \\leq f(x_1^+) \\leq \\cdots \\leq f(x_m^-) \\leq f(x_m^+) \\leq f(b). \\\\
                   \\text{Therefore, since $f(x_i^+) \\leq f(x_{i+1}^-)$ for each $i$,} \\\\
                   \\begin{aligned} \\sum_{i=1}^{m} J(x_i) &= \\sum_{i=1}^{m} \\big( f(x_i^+) - f(x_i^-) \\big) \\\\
-                  &\\leq f(x_m^+) - f(x_1^-) \\leq f(b) - f(a) = D. \\end{aligned} \\\\ \\ \\\\
+                  &\\leq f(x_m^+) - f(x_1^-) \\\\
+                  &\\leq f(b) - f(a) \\\\
+                  &= D. \\end{aligned} \\\\ \\ \\\\
                   \\text{Now we show there are only finitely many big jumps.} \\\\
                   \\text{Let $k \\in \\mathbb{N}$ and consider $E_k := \\{x \\in [a, b] : J(x) \\geq 2^{-k}\\}$.} \\\\
                   \\text{If $x_1 < \\cdots < x_m$ are in $E_k$, then by what we showed first,} \\\\
