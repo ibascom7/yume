@@ -1760,8 +1760,9 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 7,
     title: "One-Sided Limits of Monotone Functions",
-    statement: `\\text{If } f : (a, b) \\to \\mathbb{R} \\text{ is increasing, then } \\forall c \\in (a, b), \\ \\exists \\lim_{x \\to c^-} f(x) \\text{ and } \\lim_{x \\to c^+} f(x) \\\\
-                \\text{s.t. } \\lim_{x \\to c^-} f(x) \\leq f(c) \\leq \\lim_{x \\to c^+} f(x). \\\\
+    statement: `\\text{If } f : (a, b) \\to \\mathbb{R} \\text{ is increasing, then } \\forall c \\in (a, b), \\\\
+                \\exists \\lim_{x \\to c^-} f(x) \\text{ and } \\lim_{x \\to c^+} f(x) \\text{ s.t.} \\\\
+                \\lim_{x \\to c^-} f(x) \\leq f(c) \\leq \\lim_{x \\to c^+} f(x). \\\\
                 \\text{For decreasing functions, the inequalities are reversed.}`,
     proof: [
       {
@@ -1774,13 +1775,16 @@ export const theorems: Theorem[] = [
         title: "Proof",
         content: `\\text{Suppose $f : (a, b) \\to \\mathbb{R}$ is increasing.} \\\\
                   \\text{Let $c \\in (a, b)$. Consider $F = \\{f(x) : a < x < c\\} = f((a, c))$.} \\\\
-                  \\text{To use least upper bound property, we check that $F$ is nonempty and bounded above.} \\\\
+                  \\text{To use least upper bound property, we check that} \\\\
+                  \\text{$F$ is nonempty and bounded above.} \\\\
                   \\text{Since $a < c$, $(a, c) \\neq \\emptyset$. So $F$ is nonempty.} \\\\
                   \\text{$\\forall x \\in (a, c)$, $f(x) \\leq f(c)$ since $f$ is increasing.} \\\\
-                  \\text{That is, $\\forall y \\in F$, $y \\leq f(c)$. That is, $F$ is bounded above by $f(c)$.} \\\\
+                  \\text{That is, $\\forall y \\in F$, $y \\leq f(c)$.} \\\\
+                  \\text{That is, $F$ is bounded above by $f(c)$.} \\\\
                   \\text{Hence, $\\sup F =: L$ exists by least upper bound property.} \\\\
                   \\text{Since $F$ is bounded above by $f(c)$, $L \\leq f(c)$.} \\\\ \\ \\\\
-                  \\text{Let $\\varepsilon > 0$. By def of supremum, $\\exists x_0 \\in (a, c)$ with $L - \\varepsilon < f(x_0)$.} \\\\
+                  \\text{Let $\\varepsilon > 0$. By def of supremum,} \\\\
+                  \\text{$\\exists x_0 \\in (a, c)$ with $L - \\varepsilon < f(x_0)$.} \\\\
                   \\text{Now, since $f$ is increasing, $\\forall x \\in (x_0, c)$ we have} \\\\
                   L - \\varepsilon < f(x_0) \\leq f(x) \\leq L < L + \\varepsilon. \\\\
                   \\text{Thus, $\\forall x \\in (x_0, c)$, $|f(x) - L| < \\varepsilon$. Choose $r = c - x_0$.} \\\\
@@ -1798,8 +1802,8 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 7,
     title: "Monotone Functions Only Have Jump Discontinuities",
-    statement: `\\text{The only type of discontinuity a monotone function on an interval} \\\\
-                \\text{can have is a jump discontinuity.}`,
+    statement: `\\text{The only type of discontinuity a monotone function} \\\\
+                \\text{on an interval can have is a jump discontinuity.}`,
     proof: [
       {
         title: "Recall",
@@ -1808,7 +1812,8 @@ export const theorems: Theorem[] = [
       },
       {
         title: "Proof",
-        content: `\\text{Suppose WLOG $f : (a, b) \\to \\mathbb{R}$ is increasing (otherwise consider $-f$) and let $c \\in (a, b)$.} \\\\
+        content: `\\text{Suppose WLOG $f : (a, b) \\to \\mathbb{R}$ is increasing} \\\\
+                  \\text{(otherwise consider $-f$) and let $c \\in (a, b)$.} \\\\
                   \\text{Then $f(c^-) \\leq f(c) \\leq f(c^+)$ by the [[theorem 37|previous prop]].} \\\\ \\ \\\\
                   \\underline{\\text{Case 1}}\\text{: $f(c^-) = f(c^+)$.} \\\\
                   \\text{Then $\\lim_{x \\to c} f(x)$ exists. Since $f(c^-) \\leq f(c) \\leq f(c^+) = f(c^-)$,} \\\\
@@ -1824,9 +1829,9 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 7,
     title: "Monotone with Dense Range is Continuous",
-    statement: `\\text{If } f : [a, b] \\to \\mathbb{R} \\text{ is monotone and the range of } f \\text{ intersects every} \\\\
-                \\text{nonempty open interval in } [f(a), f(b)] \\text{ (or } [f(b), f(a)] \\text{ if } f \\text{ is decreasing),} \\\\
-                \\text{then } f \\text{ is continuous.}`,
+    statement: `\\text{If } f : [a, b] \\to \\mathbb{R} \\text{ is monotone and the range of } f \\\\
+                \\text{intersects every nonempty open interval in } [f(a), f(b)] \\\\
+                \\text{(or } [f(b), f(a)] \\text{ if } f \\text{ is decreasing), then } f \\text{ is continuous.}`,
     proof: [
       {
         title: "Recall",
@@ -1835,16 +1840,23 @@ export const theorems: Theorem[] = [
       },
       {
         title: "Proof",
-        content: `\\text{Suppose WLOG $f : [a, b] \\to \\mathbb{R}$ is increasing (otherwise consider $-f$).} \\\\
+        content: `\\text{Suppose WLOG $f : [a, b] \\to \\mathbb{R}$ is increasing} \\\\
+                  \\text{(otherwise consider $-f$).} \\\\
                   \\text{At the endpoints we use $f(a^-) := f(a)$ and $f(b^+) := f(b)$,} \\\\
-                  \\text{so that $f(c^-) \\leq f(c) \\leq f(c^+)$ for all $c \\in [a, b]$ by the [[theorem 37|earlier proposition]].} \\\\ \\ \\\\
+                  \\text{so that $f(c^-) \\leq f(c) \\leq f(c^+)$ for all $c \\in [a, b]$} \\\\
+                  \\text{by the [[theorem 37|earlier proposition]].} \\\\ \\ \\\\
                   \\text{BWOC suppose $f$ is not cts at some $c \\in [a, b]$.} \\\\
-                  \\text{If $c \\in (a, b)$, then by our [[theorem 38|previous corollary]], $f$ has a jump discty at $c$, so $f(c^-) < f(c^+)$.} \\\\
-                  \\text{If $c = a$, then $f(a^+) \\neq f(a) = f(a^-)$, so again $f(c^-) < f(c^+)$. Similarly if $c = b$.} \\\\ \\ \\\\
-                  \\text{Since $f$ is increasing, $f(x) \\leq f(c^-)$ for $x < c$ and $f(x) \\geq f(c^+)$ for $x > c$.} \\\\
-                  \\text{So the range of $f$ intersects the interval $(f(c^-), f(c^+))$ in at most one point $f(c)$.} \\\\
-                  \\text{Therefore either $(f(c^-), f(c))$ or $(f(c), f(c^+))$ is a nonempty open interval in $[f(a), f(b)]$} \\\\
-                  \\text{that is disjoint from the range of $f$, which is a contradiction.} \\\\
+                  \\text{If $c \\in (a, b)$, then by our [[theorem 38|previous corollary]],} \\\\
+                  \\text{$f$ has a jump discty at $c$, so $f(c^-) < f(c^+)$.} \\\\
+                  \\text{If $c = a$, then $f(a^+) \\neq f(a) = f(a^-)$,} \\\\
+                  \\text{so again $f(c^-) < f(c^+)$. Similarly if $c = b$.} \\\\ \\ \\\\
+                  \\text{Since $f$ is increasing,} \\\\
+                  \\text{$f(x) \\leq f(c^-)$ for $x < c$ and $f(x) \\geq f(c^+)$ for $x > c$.} \\\\
+                  \\text{So the range of $f$ intersects the interval $(f(c^-), f(c^+))$} \\\\
+                  \\text{in at most one point $f(c)$.} \\\\
+                  \\text{Therefore either $(f(c^-), f(c))$ or $(f(c), f(c^+))$ is a} \\\\
+                  \\text{nonempty open interval in $[f(a), f(b)]$ that is disjoint} \\\\
+                  \\text{from the range of $f$, which is a contradiction.} \\\\
                   \\text{Hence, $f$ is cts on $[a, b]$.} \\ \\blacksquare`,
       },
     ],
@@ -1855,7 +1867,8 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 7,
     title: "Monotone Functions Have Countably Many Discontinuities",
-    statement: `\\text{A monotone function on } [a, b] \\text{ has at most countably many discontinuities.}`,
+    statement: `\\text{A monotone function on } [a, b] \\text{ has at most} \\\\
+                \\text{countably many discontinuities.}`,
     proof: [
       {
         title: "Recall",
@@ -1867,9 +1880,11 @@ export const theorems: Theorem[] = [
         title: "Proof",
         content: `\\text{WLOG $f$ is increasing (otherwise consider $-f$).} \\\\
                   \\text{Let $D := f(b) - f(a) \\geq 0$.} \\\\
-                  \\text{By [[theorem 38|previous corollary]], since $f$ is monotone it can only have jump discontinuities.} \\\\ \\ \\\\
+                  \\text{By [[theorem 38|previous corollary]], since $f$ is monotone} \\\\
+                  \\text{it can only have jump discontinuities.} \\\\ \\ \\\\
                   \\text{Define the jump of $f$ at $x$ by $J(x) = f(x^+) - f(x^-)$,} \\\\
-                  \\text{where at the endpoints we use $f(a^-) := f(a)$ and $f(b^+) := f(b)$.} \\\\
+                  \\text{where at the endpoints we use} \\\\
+                  \\text{$f(a^-) := f(a)$ and $f(b^+) := f(b)$.} \\\\
                   \\text{By [[theorem 37|earlier proposition]], $f(x^-) \\leq f(x) \\leq f(x^+)$, so $J(x) \\geq 0$.} \\\\
                   \\text{Note that $f$ is cts at $x$ iff $J(x) = 0$.} \\\\
                   \\text{So the set of discontinuities is $\\{x \\in [a, b] : J(x) > 0\\}$.} \\\\
@@ -1878,9 +1893,11 @@ export const theorems: Theorem[] = [
                   \\text{Let $x < y$ in $[a, b]$ and choose $t \\in (x, y)$.} \\\\
                   \\text{Since $f$ is increasing, $f(x^+) \\leq f(t) \\leq f(y^-)$.} \\\\
                   \\text{So for any $x_1 < x_2 < \\cdots < x_m$ in $[a, b]$,} \\\\
-                  f(a) \\leq f(x_1^-) \\leq f(x_1^+) \\leq f(x_2^-) \\leq f(x_2^+) \\leq \\cdots \\leq f(x_m^-) \\leq f(x_m^+) \\leq f(b). \\\\
+                  \\begin{aligned} f(a) &\\leq f(x_1^-) \\leq f(x_1^+) \\leq f(x_2^-) \\leq f(x_2^+) \\leq \\cdots \\\\
+                  &\\leq f(x_m^-) \\leq f(x_m^+) \\leq f(b). \\end{aligned} \\\\
                   \\text{Therefore, since $f(x_i^+) \\leq f(x_{i+1}^-)$ for each $i$,} \\\\
-                  \\sum_{i=1}^{m} J(x_i) = \\sum_{i=1}^{m} \\big( f(x_i^+) - f(x_i^-) \\big) \\leq f(x_m^+) - f(x_1^-) \\leq f(b) - f(a) = D. \\\\ \\ \\\\
+                  \\begin{aligned} \\sum_{i=1}^{m} J(x_i) &= \\sum_{i=1}^{m} \\big( f(x_i^+) - f(x_i^-) \\big) \\\\
+                  &\\leq f(x_m^+) - f(x_1^-) \\leq f(b) - f(a) = D. \\end{aligned} \\\\ \\ \\\\
                   \\text{Now we show there are only finitely many big jumps.} \\\\
                   \\text{Let $k \\in \\mathbb{N}$ and consider $E_k := \\{x \\in [a, b] : J(x) \\geq 2^{-k}\\}$.} \\\\
                   \\text{If $x_1 < \\cdots < x_m$ are in $E_k$, then by what we showed first,} \\\\
