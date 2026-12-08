@@ -815,6 +815,18 @@ export const definitions: Definition[] = [
       },
     ],
   },
+  {
+    number: 38,
+    chapter: 5,
+    section: 7,
+    term: "Monotone",
+    definition: `\\text{A function $f : I \\to \\mathbb{R}$ on an interval $I \\subseteq \\mathbb{R}$ is} \\\\
+                 \\bullet\\ \\text{increasing if $\\forall x, y \\in I$ with $x < y$, $f(x) \\leq f(y)$.} \\\\
+                 \\bullet\\ \\text{decreasing if $\\forall x, y \\in I$ with $x < y$, $f(x) \\geq f(y)$.} \\\\
+                 \\bullet\\ \\text{strictly increasing if $\\forall x, y \\in I$ with $x < y$, $f(x) < f(y)$.} \\\\
+                 \\bullet\\ \\text{strictly decreasing if $\\forall x, y \\in I$ with $x < y$, $f(x) > f(y)$.} \\\\
+                 \\bullet\\ \\text{monotone if $f$ is any of the above.}`,
+  },
   // Template:
   // {
   //   number: 1,

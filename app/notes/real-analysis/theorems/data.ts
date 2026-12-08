@@ -1715,12 +1715,12 @@ export const theorems: Theorem[] = [
                   \\text{We proceed to show $f([a, b])$ is an interval.} \\\\
                   \\text{By [[theorem 27|EVT]], $\\exists c, d \\in [a, b]$ s.t.} \\\\
                   f(c) = m := \\inf_{x \\in [a, b]} f(x) \\quad \\text{and} \\quad f(d) = M := \\sup_{x \\in [a, b]} f(x). \\\\
-                  \\text{So $f([a, b]) \\subseteq [m, M]$, and $m, M \\in f([a, b])$.} \\\\ \\ \\\\
+                  \\text{So $f([a, b]) \\subseteq [m, M]$, and $m, M \\in f([a, b])$.} \\\\
                   \\text{WLOG $c < d$ (if $d < c$, apply the same argument to $-f$).} \\\\
                   \\text{Let $z \\in (m, M)$. Then $f(c) = m < z < M = f(d)$ and $f$ is cts on $[c, d]$,} \\\\
                   \\text{so [[theorem 34|IVT]] applies. Therefore $\\exists x \\in (c, d)$ s.t. $f(x) = z$.} \\\\
                   \\text{So every point of $[m, M]$ is in $f([a, b])$.} \\\\
-                  \\text{Hence $f([a, b]) = [m, M]$.} \\ \\blacksquare`,
+                  \\text{Hence $f([a, b]) = [m, M]$, which is a closed interval.} \\ \\blacksquare`,
       },
     ],
   },
@@ -1751,6 +1751,146 @@ export const theorems: Theorem[] = [
                   \\text{So by [[theorem 34|IVT]], $\\exists x \\in (0, 1)$ s.t. $g(x) = z$, which implies $f(\\gamma(x)) = z$.} \\\\
                   \\text{Denote $\\mathbf{c} := \\gamma(x)$. Then $\\mathbf{c}$ is on the path from $\\mathbf{a}$ to $\\mathbf{b}$} \\\\
                   \\text{and $f(\\mathbf{c}) = z$.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Proposition",
+    number: 37,
+    chapter: 5,
+    section: 7,
+    title: "One-Sided Limits of Monotone Functions",
+    statement: `\\text{If } f : (a, b) \\to \\mathbb{R} \\text{ is increasing, then } \\forall c \\in (a, b), \\ \\exists \\lim_{x \\to c^-} f(x) \\text{ and } \\lim_{x \\to c^+} f(x) \\\\
+                \\text{s.t. } \\lim_{x \\to c^-} f(x) \\leq f(c) \\leq \\lim_{x \\to c^+} f(x). \\\\
+                \\text{For decreasing functions, the inequalities are reversed.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 38|Monotone]] \\\\
+                  \\text{2) } [[definition 29|One-sided limits]] \\\\
+                  \\text{3) Completeness of $\\mathbb{R}$ (least upper bound property)}`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Suppose $f : (a, b) \\to \\mathbb{R}$ is increasing.} \\\\
+                  \\text{Let $c \\in (a, b)$. Consider $F = \\{f(x) : a < x < c\\} = f((a, c))$.} \\\\
+                  \\text{To use least upper bound property, we check that $F$ is nonempty and bounded above.} \\\\
+                  \\text{Since $a < c$, $(a, c) \\neq \\emptyset$. So $F$ is nonempty.} \\\\
+                  \\text{$\\forall x \\in (a, c)$, $f(x) \\leq f(c)$ since $f$ is increasing.} \\\\
+                  \\text{That is, $\\forall y \\in F$, $y \\leq f(c)$. That is, $F$ is bounded above by $f(c)$.} \\\\
+                  \\text{Hence, $\\sup F =: L$ exists by least upper bound property.} \\\\
+                  \\text{Since $F$ is bounded above by $f(c)$, $L \\leq f(c)$.} \\\\ \\ \\\\
+                  \\text{Let $\\varepsilon > 0$. By def of supremum, $\\exists x_0 \\in (a, c)$ with $L - \\varepsilon < f(x_0)$.} \\\\
+                  \\text{Now, since $f$ is increasing, $\\forall x \\in (x_0, c)$ we have} \\\\
+                  L - \\varepsilon < f(x_0) \\leq f(x) \\leq L < L + \\varepsilon. \\\\
+                  \\text{Thus, $\\forall x \\in (x_0, c)$, $|f(x) - L| < \\varepsilon$. Choose $r = c - x_0$.} \\\\
+                  \\text{Note $r = c - x_0 > 0$ since $x_0 < c$.} \\\\
+                  \\text{So $\\forall x \\in (c - r, c)$, $|f(x) - L| < \\varepsilon$.} \\\\
+                  \\text{Thus, $\\lim_{x \\to c^-} f(x) = L \\leq f(c)$.} \\\\
+                  \\text{Similarly, $\\lim_{x \\to c^+} f(x) = \\inf f((c, b)) \\geq f(c)$.} \\\\
+                  \\text{If $f$ is decreasing, apply the above to $-f$.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Corollary",
+    number: 38,
+    chapter: 5,
+    section: 7,
+    title: "Monotone Functions Only Have Jump Discontinuities",
+    statement: `\\text{The only type of discontinuity a monotone function on an interval} \\\\
+                \\text{can have is a jump discontinuity.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 30|Jump discontinuity]] \\\\
+                  \\text{2) } [[theorem 37|One-sided limits of monotone functions]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Suppose WLOG $f : (a, b) \\to \\mathbb{R}$ is increasing (otherwise consider $-f$) and let $c \\in (a, b)$.} \\\\
+                  \\text{Then $f(c^-) \\leq f(c) \\leq f(c^+)$ by the [[theorem 37|previous prop]].} \\\\ \\ \\\\
+                  \\underline{\\text{Case 1}}\\text{: $f(c^-) = f(c^+)$.} \\\\
+                  \\text{Then $\\lim_{x \\to c} f(x)$ exists. Since $f(c^-) \\leq f(c) \\leq f(c^+) = f(c^-)$,} \\\\
+                  \\text{$\\lim_{x \\to c} f(x) = f(c)$. So $f$ is cts at $c$.} \\\\ \\ \\\\
+                  \\underline{\\text{Case 2}}\\text{: $f(c^-) < f(c^+)$.} \\\\
+                  \\text{Then $f$ has a [[definition 30|jump discty]] at $c$.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Corollary",
+    number: 39,
+    chapter: 5,
+    section: 7,
+    title: "Monotone with Dense Range is Continuous",
+    statement: `\\text{If } f : [a, b] \\to \\mathbb{R} \\text{ is monotone and the range of } f \\text{ intersects every} \\\\
+                \\text{nonempty open interval in } [f(a), f(b)] \\text{ (or } [f(b), f(a)] \\text{ if } f \\text{ is decreasing),} \\\\
+                \\text{then } f \\text{ is continuous.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[theorem 37|One-sided limits of monotone functions]] \\\\
+                  \\text{2) } [[theorem 38|Monotone functions only have jump discontinuities]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Suppose WLOG $f : [a, b] \\to \\mathbb{R}$ is increasing (otherwise consider $-f$).} \\\\
+                  \\text{At the endpoints we use $f(a^-) := f(a)$ and $f(b^+) := f(b)$,} \\\\
+                  \\text{so that $f(c^-) \\leq f(c) \\leq f(c^+)$ for all $c \\in [a, b]$ by the [[theorem 37|earlier proposition]].} \\\\ \\ \\\\
+                  \\text{BWOC suppose $f$ is not cts at some $c \\in [a, b]$.} \\\\
+                  \\text{If $c \\in (a, b)$, then by our [[theorem 38|previous corollary]], $f$ has a jump discty at $c$, so $f(c^-) < f(c^+)$.} \\\\
+                  \\text{If $c = a$, then $f(a^+) \\neq f(a) = f(a^-)$, so again $f(c^-) < f(c^+)$. Similarly if $c = b$.} \\\\ \\ \\\\
+                  \\text{Since $f$ is increasing, $f(x) \\leq f(c^-)$ for $x < c$ and $f(x) \\geq f(c^+)$ for $x > c$.} \\\\
+                  \\text{So the range of $f$ intersects the interval $(f(c^-), f(c^+))$ in at most one point $f(c)$.} \\\\
+                  \\text{Therefore either $(f(c^-), f(c))$ or $(f(c), f(c^+))$ is a nonempty open interval in $[f(a), f(b)]$} \\\\
+                  \\text{that is disjoint from the range of $f$, which is a contradiction.} \\\\
+                  \\text{Hence, $f$ is cts on $[a, b]$.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 40,
+    chapter: 5,
+    section: 7,
+    title: "Monotone Functions Have Countably Many Discontinuities",
+    statement: `\\text{A monotone function on } [a, b] \\text{ has at most countably many discontinuities.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[theorem 37|One-sided limits of monotone functions]] \\\\
+                  \\text{2) } [[theorem 38|Monotone functions only have jump discontinuities]] \\\\
+                  \\text{3) A countable union of finite sets is countable}`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{WLOG $f$ is increasing (otherwise consider $-f$).} \\\\
+                  \\text{Let $D := f(b) - f(a) \\geq 0$.} \\\\
+                  \\text{By [[theorem 38|previous corollary]], since $f$ is monotone it can only have jump discontinuities.} \\\\ \\ \\\\
+                  \\text{Define the jump of $f$ at $x$ by $J(x) = f(x^+) - f(x^-)$,} \\\\
+                  \\text{where at the endpoints we use $f(a^-) := f(a)$ and $f(b^+) := f(b)$.} \\\\
+                  \\text{By [[theorem 37|earlier proposition]], $f(x^-) \\leq f(x) \\leq f(x^+)$, so $J(x) \\geq 0$.} \\\\
+                  \\text{Note that $f$ is cts at $x$ iff $J(x) = 0$.} \\\\
+                  \\text{So the set of discontinuities is $\\{x \\in [a, b] : J(x) > 0\\}$.} \\\\
+                  \\text{We proceed to show this set is countable.} \\\\ \\ \\\\
+                  \\text{First, we show the jumps add up to at most $D$.} \\\\
+                  \\text{Let $x < y$ in $[a, b]$ and choose $t \\in (x, y)$.} \\\\
+                  \\text{Since $f$ is increasing, $f(x^+) \\leq f(t) \\leq f(y^-)$.} \\\\
+                  \\text{So for any $x_1 < x_2 < \\cdots < x_m$ in $[a, b]$,} \\\\
+                  f(a) \\leq f(x_1^-) \\leq f(x_1^+) \\leq f(x_2^-) \\leq f(x_2^+) \\leq \\cdots \\leq f(x_m^-) \\leq f(x_m^+) \\leq f(b). \\\\
+                  \\text{Therefore, since $f(x_i^+) \\leq f(x_{i+1}^-)$ for each $i$,} \\\\
+                  \\sum_{i=1}^{m} J(x_i) = \\sum_{i=1}^{m} \\big( f(x_i^+) - f(x_i^-) \\big) \\leq f(x_m^+) - f(x_1^-) \\leq f(b) - f(a) = D. \\\\ \\ \\\\
+                  \\text{Now we show there are only finitely many big jumps.} \\\\
+                  \\text{Let $k \\in \\mathbb{N}$ and consider $E_k := \\{x \\in [a, b] : J(x) \\geq 2^{-k}\\}$.} \\\\
+                  \\text{If $x_1 < \\cdots < x_m$ are in $E_k$, then by what we showed first,} \\\\
+                  m 2^{-k} = \\sum_{i=1}^{m} 2^{-k} \\leq \\sum_{i=1}^{m} J(x_i) \\leq D. \\\\
+                  \\text{So $m \\leq 2^k D$, and thus, $E_k$ is finite.} \\\\ \\ \\\\
+                  \\text{Finally, let $x \\in [a, b]$ with $J(x) > 0$.} \\\\
+                  \\text{By AP, $\\exists k \\in \\mathbb{N}$ s.t. $2^{-k} \\leq J(x)$, so $x \\in E_k$.} \\\\
+                  \\text{Hence, } \\{x \\in [a, b] : J(x) > 0\\} = \\bigcup_{k=1}^{\\infty} E_k \\\\
+                  \\text{is a countable union of finite sets, and thus, countable.} \\\\
+                  \\text{Therefore, $f$ has at most countably many discontinuities.} \\ \\blacksquare`,
       },
     ],
   },
