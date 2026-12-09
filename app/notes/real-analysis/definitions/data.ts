@@ -972,15 +972,32 @@ export const definitions: Definition[] = [
         title: "Josh's Theorem: the doughnut",
         content: `\\text{The doughnut $D = \\{\\mathbf{x} \\in \\mathbb{R}^2 : 1 \\leq \\|\\mathbf{x}\\| \\leq 2\\}$ is not [[definition 43|convex]]} \\\\
                   \\text{but is path-connected.} \\\\[1em]
-                  \\text{Not convex: $(2, 0), (-2, 0) \\in D$, but the midpoint of the} \\\\
-                  \\text{segment between them is $(0, 0) \\notin D$.} \\\\[0.5em]
-                  \\text{Path-connected: let $\\mathbf{a}, \\mathbf{b} \\in D$ and write them in polar form,} \\\\
+                  \\text{First, we show $D$ is not convex.} \\\\
+                  \\text{Consider $\\mathbf{a} = (-\\frac{3}{2}, 0)$ and $\\mathbf{b} = (\\frac{3}{2}, 0)$.} \\\\
+                  \\text{Note $\\|\\mathbf{a}\\| = \\|\\mathbf{b}\\| = \\frac{3}{2} \\in [1, 2]$, so $\\mathbf{a}, \\mathbf{b} \\in D$.} \\\\
+                  \\text{Choose $t = \\frac{1}{2} \\in [0, 1]$. Then} \\\\
+                  t\\mathbf{b} + (1 - t)\\mathbf{a} = \\tfrac{1}{2}(\\tfrac{3}{2}, 0) + \\tfrac{1}{2}(-\\tfrac{3}{2}, 0) = (0, 0). \\\\
+                  \\text{But $\\|(0, 0)\\| = 0 < 1$, so $(0, 0) \\notin D$.} \\\\
+                  \\text{Thus, $D$ is not convex.} \\\\ \\ \\\\
+                  \\text{Now we show $D$ is path-connected.} \\\\
+                  \\text{WTS $\\forall \\mathbf{a}, \\mathbf{b} \\in D$, $\\exists$ a path $\\gamma : [0, 1] \\to D$} \\\\
+                  \\text{s.t. $\\gamma(0) = \\mathbf{a}$ and $\\gamma(1) = \\mathbf{b}$.} \\\\
+                  \\text{Let $\\mathbf{a}, \\mathbf{b} \\in D$. In polar form,} \\\\
                   \\mathbf{a} = r_1 (\\cos\\theta_1, \\sin\\theta_1), \\quad \\mathbf{b} = r_2 (\\cos\\theta_2, \\sin\\theta_2), \\\\
-                  \\text{with $r_1, r_2 \\in [1, 2]$. For $t \\in [0, 1]$ let} \\\\
-                  r(t) = (1 - t) r_1 + t r_2, \\quad \\theta(t) = (1 - t)\\theta_1 + t\\theta_2, \\\\
-                  \\gamma(t) = r(t) (\\cos\\theta(t), \\sin\\theta(t)). \\\\
-                  \\text{$\\gamma$ is cts, $\\gamma(0) = \\mathbf{a}$, $\\gamma(1) = \\mathbf{b}$, and} \\\\
-                  \\text{$\\|\\gamma(t)\\| = r(t) \\in [1, 2]$, so $\\gamma(t) \\in D$.} \\ \\blacksquare`,
+                  \\text{where $r_1 = \\|\\mathbf{a}\\| \\in [1, 2]$ and $r_2 = \\|\\mathbf{b}\\| \\in [1, 2]$.} \\\\
+                  \\text{Consider $\\gamma : [0, 1] \\to \\mathbb{R}^2$ given by} \\\\
+                  \\gamma(t) = r(t) (\\cos\\theta(t), \\sin\\theta(t)), \\\\
+                  \\text{where $r(t) = (1 - t) r_1 + t r_2$ and $\\theta(t) = (1 - t)\\theta_1 + t\\theta_2$.} \\\\
+                  \\text{Note $\\gamma$ is cts, since it is a composition and} \\\\
+                  \\text{multiplication of cts functions.} \\\\
+                  \\text{Also, $\\gamma(0) = r_1 (\\cos\\theta_1, \\sin\\theta_1) = \\mathbf{a}$} \\\\
+                  \\text{and $\\gamma(1) = r_2 (\\cos\\theta_2, \\sin\\theta_2) = \\mathbf{b}$.} \\\\
+                  \\text{We check that $\\gamma(t) \\in D$. Let $t \\in [0, 1]$. Well,} \\\\
+                  \\|\\gamma(t)\\| = r(t) = (1 - t) r_1 + t r_2, \\\\
+                  \\text{and since $1 \\leq r_1, r_2 \\leq 2$,} \\\\
+                  1 = (1 - t) + t \\leq (1 - t) r_1 + t r_2 \\leq 2(1 - t) + 2t = 2. \\\\
+                  \\text{So $\\gamma(t) \\in D$, and $\\gamma$ is a path in $D$ from $\\mathbf{a}$ to $\\mathbf{b}$.} \\\\
+                  \\text{Hence, $D$ is path-connected.} \\ \\blacksquare`,
       },
     ],
   },
