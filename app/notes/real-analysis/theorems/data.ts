@@ -1997,6 +1997,397 @@ export const theorems: Theorem[] = [
       },
     ],
   },
+  {
+    kind: "Remark",
+    number: 42,
+    chapter: 5,
+    section: 8,
+    title: "Totally Disconnected Implies Not Connected",
+    statement: `\\text{Every totally disconnected set with at least two points} \\\\
+                \\text{is not connected.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 39|Not connected]] \\\\
+                  \\text{2) } [[definition 41|Totally disconnected]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Suppose $A \\subseteq \\mathbb{R}^n$ is totally disconnected} \\\\
+                  \\text{with at least two points.} \\\\
+                  \\text{We check the conditions for not connected.} \\\\
+                  \\text{Let $\\mathbf{x}, \\mathbf{y} \\in A$ with $\\mathbf{x} \\neq \\mathbf{y}$.} \\\\
+                  \\text{Then $\\exists$ open and disjoint $U, V \\subseteq \\mathbb{R}^n$, satisfying (1) and (2),} \\\\
+                  \\text{with $\\mathbf{x} \\in U$, $\\mathbf{y} \\in V$, and $A \\subseteq U \\cup V$.} \\\\
+                  \\text{Since $\\mathbf{x} \\in A$ and $\\mathbf{x} \\in U$, $\\mathbf{x} \\in A \\cap U$. So $A \\cap U \\neq \\emptyset$.} \\\\
+                  \\text{Similarly, $\\mathbf{y} \\in A \\cap V$. So $A \\cap V \\neq \\emptyset$, which satisfies (3).} \\\\
+                  \\text{Finally $A \\subseteq U \\cup V$, satisfying (4).} \\\\
+                  \\text{Hence, $A$ is not connected.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Remark",
+    number: 43,
+    chapter: 5,
+    section: 8,
+    title: "Not Connected Does Not Imply Totally Disconnected",
+    statement: `\\text{Not every disconnected set is totally disconnected.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 39|Not connected]] \\\\
+                  \\text{2) } [[definition 41|Totally disconnected]] \\\\
+                  \\text{3) } [[theorem 46|Intervals are connected]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Consider $A = [0, 1] \\cup [2, 3]$.} \\\\
+                  \\text{We can take $U = (-1, \\frac{4}{3})$ and $V = (\\frac{5}{3}, 4)$,} \\\\
+                  \\text{which are open, disjoint, have nonempty intersections} \\\\
+                  \\text{with $A$, and $A \\subseteq U \\cup V$. So $A$ is not connected.} \\\\ \\ \\\\
+                  \\text{However, $A$ is not totally disconnected.} \\\\
+                  \\text{Consider $B = [0, 1] \\subseteq A$ and let $x = 0 \\in B$ and $y = \\frac{1}{2} \\in B$.} \\\\
+                  \\text{BWOC suppose $A$ is totally disconnected.} \\\\
+                  \\text{Then $\\exists$ open disjoint $U, V \\subseteq \\mathbb{R}$ s.t. $x = 0 \\in U$, $y = \\frac{1}{2} \\in V$,} \\\\
+                  \\text{and $B \\subseteq A \\subseteq U \\cup V$.} \\\\
+                  \\text{Then $B \\cap U \\neq \\emptyset$ and $B \\cap V \\neq \\emptyset$, so $B$ is not connected,} \\\\
+                  \\text{which contradicts $B$ being an [[theorem 46|interval]].} \\\\
+                  \\text{Hence, $A$ is not totally disconnected.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Proposition",
+    number: 44,
+    chapter: 5,
+    section: 8,
+    title: "Every Point of the Cantor Set is a Limit of Other Points",
+    statement: `\\text{Every point in the [[definition 42|Cantor set]] $C$ is a limit of a} \\\\
+                \\text{sequence of other points in $C$.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 42|Cantor set]] \\\\
+                  \\text{2) } [[definition 9|Convergence of a sequence]] \\\\
+                  \\text{3) Squeeze theorem}`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Let $x \\in C$. For $j \\in \\mathbb{N}$, $x \\in S_j$, so $x$ lies in exactly one} \\\\
+                  \\text{interval of $S_j$, which has length $3^{-j}$.} \\\\
+                  \\text{Recall the endpoints of these intervals belong to $C$.} \\\\ \\ \\\\
+                  \\underline{\\text{Case 1}}\\text{: $x$ is not the right endpoint of an interval of any $S_j$.} \\\\
+                  \\text{Let $j \\in \\mathbb{N}$ and $x_j$ be the right endpoint of the interval} \\\\
+                  \\text{of $S_j$ containing $x$.} \\\\
+                  \\text{Then $x_j \\in C$, $x_j \\neq x$, and $0 < |x - x_j| \\leq 3^{-j}$.} \\\\
+                  \\text{So $x = \\lim_{j \\to \\infty} x_j$ by squeeze thm.} \\\\ \\ \\\\
+                  \\underline{\\text{Case 2}}\\text{: $x$ is the right endpoint of an interval of some $S_j$.} \\\\
+                  \\text{Then $x$ is never a left endpoint, since once a point is} \\\\
+                  \\text{a right endpoint it stays a right endpoint.} \\\\
+                  \\text{So use left endpoints in the proof above.} \\\\ \\ \\\\
+                  \\text{This completes the proof.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Proposition",
+    number: 45,
+    chapter: 5,
+    section: 8,
+    title: "The Cantor Set is Totally Disconnected",
+    statement: `\\text{The [[definition 42|Cantor set]] $C$ is [[definition 41|totally disconnected]].}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 42|Cantor set]] \\\\
+                  \\text{2) } [[definition 41|Totally disconnected]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Let $x, y \\in C$ with $x \\neq y$. WLOG suppose $x < y$.} \\\\
+                  \\text{Choose $N \\in \\mathbb{N}$ s.t. $y - x > 3^{-N}$.} \\\\
+                  \\text{Note $C \\subseteq S_N$ and $S_N$ consists of $2^N$ disjoint closed} \\\\
+                  \\text{intervals of length $3^{-N}$.} \\\\
+                  \\text{So $x$ and $y$ belong to different intervals in $S_N$.} \\\\
+                  \\text{Take $z \\in S_N^c$ s.t. $x < z < y$ (in the gap between them).} \\\\ \\ \\\\
+                  \\text{Consider $U = (-\\infty, z)$ and $V = (z, \\infty)$.} \\\\
+                  \\text{Then $U \\cap V = \\emptyset$, $U, V$ are open, $x \\in U$, $y \\in V$,} \\\\
+                  \\text{and since $z \\notin S_N \\supseteq C$, $C \\subseteq \\mathbb{R} \\setminus \\{z\\} = U \\cup V$.} \\\\
+                  \\text{Hence, $C$ is totally disconnected.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 46,
+    chapter: 5,
+    section: 8,
+    title: "Connected Subsets of ℝ are Exactly the Intervals",
+    statement: `\\text{Any interval $I \\subseteq \\mathbb{R}$ is [[definition 40|connected]].} \\\\
+                \\text{Conversely, any connected set in $\\mathbb{R}$ is an interval.}`,
+    proof: [
+      {
+        title: "Proof",
+        content: `\\text{Left as an exercise :)}`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 47,
+    chapter: 5,
+    section: 8,
+    title: "Continuous Image of a Connected Set",
+    statement: `\\text{Let $S \\subseteq \\mathbb{R}^n$ be [[definition 40|connected]] and $f : S \\to \\mathbb{R}^m$ be continuous.} \\\\
+                \\text{Then $f(S)$ is connected.}`,
+    proof: [
+      {
+        title: "Proof",
+        content: `\\text{Left as an exercise :)}`,
+      },
+    ],
+  },
+  {
+    kind: "Corollary",
+    number: 48,
+    chapter: 5,
+    section: 8,
+    title: "Continuous Image of an Interval is an Interval",
+    statement: `\\text{If $I \\subseteq \\mathbb{R}$ is an interval and $f : I \\to \\mathbb{R}$ is continuous,} \\\\
+                \\text{then $f(I)$ is an interval.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[theorem 46|Connected subsets of $\\mathbb{R}$ are exactly the intervals]] \\\\
+                  \\text{2) } [[theorem 47|Continuous image of a connected set]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{$I$ is an interval, so $I$ is connected ([[theorem 46|thm]]).} \\\\
+                  \\text{$f$ is cts, so $f(I)$ is connected ([[theorem 47|thm]]).} \\\\
+                  \\text{Since $f(I) \\subseteq \\mathbb{R}$ is connected, $f(I)$ is an interval ([[theorem 46|thm]]).} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 49,
+    chapter: 5,
+    section: 8,
+    title: "IVT in ℝⁿ for Connected Sets",
+    statement: `\\text{Let $S \\subseteq \\mathbb{R}^n$ be [[definition 40|connected]] and $f : S \\to \\mathbb{R}$ be continuous.} \\\\
+                \\text{Let $\\mathbf{a}, \\mathbf{b} \\in S$ and $L \\in \\mathbb{R}$ s.t. $f(\\mathbf{a}) < L < f(\\mathbf{b})$.} \\\\
+                \\text{Then $\\exists \\mathbf{c} \\in S$ s.t. $f(\\mathbf{c}) = L$.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[theorem 46|Connected subsets of $\\mathbb{R}$ are exactly the intervals]] \\\\
+                  \\text{2) } [[theorem 47|Continuous image of a connected set]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Since $S$ is connected and $f$ is cts,} \\\\
+                  \\text{$f(S)$ is connected by [[theorem 47|previous thm]].} \\\\
+                  \\text{Since $f(S) \\subseteq \\mathbb{R}$ and $f(S)$ is connected,} \\\\
+                  \\text{$f(S)$ is an [[theorem 46|interval]].} \\\\
+                  \\text{Since $f(\\mathbf{a}), f(\\mathbf{b}) \\in f(S)$, $[f(\\mathbf{a}), f(\\mathbf{b})] \\subseteq f(S)$.} \\\\ \\ \\\\
+                  \\text{So since $L \\in \\mathbb{R}$ s.t. $f(\\mathbf{a}) < L < f(\\mathbf{b})$,} \\\\
+                  L \\in (f(\\mathbf{a}), f(\\mathbf{b})) \\subseteq [f(\\mathbf{a}), f(\\mathbf{b})] \\subseteq f(S), \\\\
+                  \\text{which implies $L \\in f(S)$.} \\\\
+                  \\text{By def of image, $\\exists \\mathbf{c} \\in S$ s.t. $f(\\mathbf{c}) = L$.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 50,
+    chapter: 5,
+    section: 8,
+    title: "Path-Connected Implies Connected",
+    statement: `\\text{Every [[definition 43|path-connected]] set is [[definition 40|connected]].}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 39|Not connected]] \\\\
+                  \\text{2) } [[definition 43|Path-connected]] \\\\
+                  \\text{3) } [[theorem 46|Intervals are connected]] \\\\
+                  \\text{4) } [[theorem 47|Continuous image of a connected set]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{Let $S \\subseteq \\mathbb{R}^n$ be path-connected.} \\\\
+                  \\text{To show $S$ is connected, BWOC suppose $S$ is not connected.} \\\\
+                  \\text{Then $\\exists U, V \\subseteq \\mathbb{R}^n$ s.t. $U \\cap V = \\emptyset$, $U, V$ open,} \\\\
+                  \\text{$U \\cap S \\neq \\emptyset$, $V \\cap S \\neq \\emptyset$, and $S \\subseteq U \\cup V$.} \\\\
+                  \\text{Since $U \\cap S \\neq \\emptyset$, choose $\\mathbf{a} \\in U \\cap S \\subseteq S$.} \\\\
+                  \\text{Since $V \\cap S \\neq \\emptyset$, choose $\\mathbf{b} \\in V \\cap S \\subseteq S$.} \\\\
+                  \\text{Since $S$ is path-connected, $\\exists$ a path $\\gamma : [0, 1] \\to S$} \\\\
+                  \\text{s.t. $\\gamma(0) = \\mathbf{a}$ and $\\gamma(1) = \\mathbf{b}$.} \\\\
+                  \\text{So $\\gamma([0, 1])$ is connected, because $\\gamma$ is cts} \\\\
+                  \\text{and $[0, 1]$ is connected.} \\\\ \\ \\\\
+                  \\text{However, $\\gamma([0, 1]) \\subseteq S \\subseteq U \\cup V$,} \\\\
+                  \\text{$\\mathbf{a} \\in U \\cap \\gamma([0, 1])$, and $\\mathbf{b} \\in V \\cap \\gamma([0, 1])$.} \\\\
+                  \\text{So $U \\cap \\gamma([0, 1]) \\neq \\emptyset$ and $V \\cap \\gamma([0, 1]) \\neq \\emptyset$.} \\\\
+                  \\text{Thus $\\gamma([0, 1])$ is not connected, which is a contradiction.} \\\\
+                  \\text{Hence, $S$ is connected.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Remark",
+    number: 51,
+    chapter: 5,
+    section: 8,
+    title: "Concatenation of Paths",
+    statement: `\\text{Let $A \\subseteq \\mathbb{R}^n$ and $\\mathbf{x}, \\mathbf{y}, \\mathbf{z} \\in A$.} \\\\
+                \\text{If there is a path in $A$ from $\\mathbf{x}$ to $\\mathbf{y}$ and a path in $A$} \\\\
+                \\text{from $\\mathbf{y}$ to $\\mathbf{z}$, then there is a path in $A$ from $\\mathbf{x}$ to $\\mathbf{z}$.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 37|Path]] \\\\
+                  \\text{2) } [[definition 29|One-sided limits]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{By assumption, $\\exists$ a path $f : [0, 1] \\to A$ s.t.} \\\\
+                  \\text{$f(0) = \\mathbf{x}$ and $f(1) = \\mathbf{y}$,} \\\\
+                  \\text{and $\\exists$ a path $g : [0, 1] \\to A$ s.t.} \\\\
+                  \\text{$g(0) = \\mathbf{y}$ and $g(1) = \\mathbf{z}$.} \\\\
+                  \\text{Define $h : [0, 1] \\to A$ by} \\\\
+                  h(t) = \\begin{cases} f(2t), & 0 \\leq t \\leq \\frac{1}{2}, \\\\ g(2t - 1), & \\frac{1}{2} \\leq t \\leq 1. \\end{cases} \\\\
+                  \\text{This is well defined at $t = \\frac{1}{2}$ since $f(1) = \\mathbf{y} = g(0)$.} \\\\
+                  \\text{Then $h(0) = f(0) = \\mathbf{x}$ and $h(1) = g(1) = \\mathbf{z}$.} \\\\ \\ \\\\
+                  \\text{$f$ and $g$ are cts, so to show $h$ is cts we check for} \\\\
+                  \\text{a discontinuity at $t = \\frac{1}{2}$. Well,} \\\\
+                  \\lim_{t \\to 1/2^-} h(t) = \\lim_{t \\to 1/2^-} f(2t) = f(1) = \\mathbf{y} \\\\
+                  \\text{and} \\\\
+                  \\lim_{t \\to 1/2^+} h(t) = \\lim_{t \\to 1/2^+} g(2t - 1) = g(0) = \\mathbf{y}. \\\\
+                  \\text{Both equal $h(\\frac{1}{2}) = \\mathbf{y}$.} \\\\
+                  \\text{So $h$ has no discontinuities, and thus, $h$ is cts.} \\\\
+                  \\text{Hence $h$ is a path from $\\mathbf{x}$ to $\\mathbf{z}$ in $A$.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 52,
+    chapter: 5,
+    section: 8,
+    title: "Connected iff Path-Connected in ℝ",
+    statement: `\\text{$A \\subseteq \\mathbb{R}$ is [[definition 40|connected]] iff $A$ is [[definition 43|path-connected]].} \\\\
+                \\text{That is, $A \\subseteq \\mathbb{R}$ is an interval iff $A$ is path-connected.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[theorem 46|Connected subsets of $\\mathbb{R}$ are exactly the intervals]] \\\\
+                  \\text{2) } [[theorem 50|Path-connected implies connected]]`,
+      },
+      {
+        title: "Proof of (⇐)",
+        content: `\\text{By [[theorem 50|previous theorem]].} \\ \\blacksquare`,
+      },
+      {
+        title: "Proof of (⇒)",
+        content: `\\text{Let $A \\subseteq \\mathbb{R}$ be connected.} \\\\
+                  \\text{By [[theorem 46|previous thm]], $A$ is an interval.} \\\\
+                  \\text{We proceed to show intervals are path-connected.} \\\\
+                  \\text{Let $a, b \\in A$. Consider $\\gamma : [0, 1] \\to A$ given by} \\\\
+                  \\gamma(t) = tb + (1 - t)a. \\\\
+                  \\text{$\\gamma(t)$ is between $a$ and $b$, so $\\gamma(t) \\in A$ since $A$ is an interval.} \\\\
+                  \\text{$\\gamma(0) = 0b + (1 - 0)a = a$ and $\\gamma(1) = 1b + (1 - 1)a = b$.} \\\\
+                  \\text{$\\gamma$ is cts because it is linear. So $A$ is path-connected.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 53,
+    chapter: 5,
+    section: 8,
+    title: "Open Connected Sets are Path-Connected",
+    statement: `\\text{Let $A \\subseteq \\mathbb{R}^n$ be [[definition 17|open]].} \\\\
+                \\text{$A$ is [[definition 40|connected]] iff $A$ is [[definition 43|path-connected]].}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 40|Connected]] \\\\
+                  \\text{2) } [[definition 43|Path-connected]] \\\\
+                  \\text{3) } [[definition 17|Open]]\\text{, } [[definition 16|the ball]] \\\\
+                  \\text{4) } [[theorem 50|Path-connected implies connected]] \\\\
+                  \\text{5) } [[theorem 51|Concatenation of paths]]`,
+      },
+      {
+        title: "Proof of (⇐)",
+        content: `\\text{By [[theorem 50|previous theorem]].} \\ \\blacksquare`,
+      },
+      {
+        title: "Proof of (⇒): setup",
+        content: `\\text{Suppose $A$ is connected. WTS $A$ is path-connected.} \\\\
+                  \\text{That is, WTS $\\forall \\mathbf{a}, \\mathbf{b} \\in A$ $\\exists$ a path $\\gamma : [0, 1] \\to A$} \\\\
+                  \\text{s.t. $\\gamma(0) = \\mathbf{a}$ and $\\gamma(1) = \\mathbf{b}$.} \\\\
+                  \\text{If $A = \\emptyset$ there is nothing to show.} \\\\
+                  \\text{So suppose $A \\neq \\emptyset$ and take $\\mathbf{a} \\in A$. Consider} \\\\
+                  U = \\{\\mathbf{b} \\in A : \\exists \\text{ a path in $A$ from $\\mathbf{a}$ to $\\mathbf{b}$}\\}. \\\\
+                  \\text{It suffices to show $A = U$, by [[theorem 51|concatenation]].} \\\\ \\ \\\\
+                  \\text{Note that since $A$ is [[definition 40|connected]], $\\forall$ open disjoint $V, W$} \\\\
+                  \\text{s.t. $A \\subseteq V \\cup W$, we either have $A \\cap V = \\emptyset$ or $A \\cap W = \\emptyset$.} \\\\
+                  \\text{Well, $U$ and $A \\setminus U$ are disjoint and $A = U \\cup (A \\setminus U)$.} \\\\
+                  \\text{Note $\\mathbf{a} \\in U$ because $\\sigma : [0, 1] \\to A$ given by $\\sigma(t) = \\mathbf{a}$} \\\\
+                  \\text{is cts with $\\sigma(0) = \\mathbf{a}$ and $\\sigma(1) = \\mathbf{a}$,} \\\\
+                  \\text{and so is a path from $\\mathbf{a}$ to $\\mathbf{a}$. So $U \\neq \\emptyset$.} \\\\
+                  \\text{Therefore, we WTS $U$ and $A \\setminus U$ are open,} \\\\
+                  \\text{so that we force $A \\setminus U = \\emptyset$ and $A = U$.}`,
+      },
+      {
+        title: "Proof of (⇒): U is open",
+        content: `\\text{We show $\\forall \\mathbf{y} \\in U$, $\\exists r > 0$, $\\mathbf{z} \\in B_r(\\mathbf{y}) \\implies \\mathbf{z} \\in U$.} \\\\
+                  \\text{Let $\\mathbf{y} \\in U \\subseteq A$.} \\\\
+                  \\text{$\\exists r > 0$ s.t. $B_r(\\mathbf{y}) \\subseteq A$, since $A$ is open.} \\\\
+                  \\text{Let $\\mathbf{z} \\in B_r(\\mathbf{y})$.} \\\\
+                  \\text{Since $\\mathbf{y} \\in U$, $\\exists$ a path $\\xi_1 : [0, 1] \\to A$ from $\\mathbf{a}$ to $\\mathbf{y}$,} \\\\
+                  \\text{i.e. $\\xi_1(0) = \\mathbf{a}$ and $\\xi_1(1) = \\mathbf{y}$.} \\\\
+                  \\text{Consider $\\xi_2 : [0, 1] \\to A$ given by} \\\\
+                  \\xi_2(t) = t\\mathbf{z} + (1 - t)\\mathbf{y}. \\\\
+                  \\text{Note $\\xi_2(0) = \\mathbf{y}$, $\\xi_2(1) = \\mathbf{z}$, and $\\xi_2$ is cts.} \\\\
+                  \\text{Also $\\xi_2(t) \\in B_r(\\mathbf{y}) \\subseteq A$, since balls are convex.} \\\\
+                  \\text{So $\\xi_2$ is a path in $A$ from $\\mathbf{y}$ to $\\mathbf{z}$.} \\\\
+                  \\text{By a [[theorem 51|previous remark]], the concatenation $h_1 : [0, 1] \\to A$,} \\\\
+                  h_1(t) = \\begin{cases} \\xi_1(2t), & 0 \\leq t \\leq \\frac{1}{2}, \\\\ \\xi_2(2t - 1), & \\frac{1}{2} \\leq t \\leq 1, \\end{cases} \\\\
+                  \\text{is a path from $\\mathbf{a}$ to $\\mathbf{z}$.} \\\\
+                  \\text{So $\\mathbf{z} \\in U$. Therefore $U$ is open.}`,
+      },
+      {
+        title: "Proof of (⇒): A ∖ U is open",
+        content: `\\text{We check $\\forall \\mathbf{y} \\in A \\setminus U$, $\\exists r > 0$, $B_r(\\mathbf{y}) \\subseteq A \\setminus U$.} \\\\
+                  \\text{Let $\\mathbf{y} \\in A \\setminus U$. Then $\\mathbf{y} \\in A$.} \\\\
+                  \\text{$A$ is open so $\\exists r > 0$, $B_r(\\mathbf{y}) \\subseteq A$.} \\\\
+                  \\text{BWOC suppose $\\exists \\mathbf{z} \\in B_r(\\mathbf{y})$ s.t. $\\mathbf{z} \\in U$.} \\\\
+                  \\text{Since $\\mathbf{z} \\in U$, $\\exists$ a path $\\varphi_1 : [0, 1] \\to A$ from $\\mathbf{a}$ to $\\mathbf{z}$.} \\\\
+                  \\text{Define $\\varphi_2 : [0, 1] \\to A$ by} \\\\
+                  \\varphi_2(t) = t\\mathbf{y} + (1 - t)\\mathbf{z}. \\\\
+                  \\text{Note $\\varphi_2(0) = \\mathbf{z}$, $\\varphi_2(1) = \\mathbf{y}$, and $\\varphi_2$ is cts.} \\\\
+                  \\text{Also $\\varphi_2(t) \\in B_r(\\mathbf{y}) \\subseteq A$, since balls are convex.} \\\\
+                  \\text{So $\\varphi_2$ is a path in $A$ from $\\mathbf{z}$ to $\\mathbf{y}$.} \\\\
+                  \\text{Similarly to before, the concatenation $h_2 : [0, 1] \\to A$,} \\\\
+                  h_2(t) = \\begin{cases} \\varphi_1(2t), & 0 \\leq t \\leq \\frac{1}{2}, \\\\ \\varphi_2(2t - 1), & \\frac{1}{2} \\leq t \\leq 1, \\end{cases} \\\\
+                  \\text{is a path from $\\mathbf{a}$ to $\\mathbf{y}$.} \\\\
+                  \\text{So $\\mathbf{y} \\in U$, which contradicts $\\mathbf{y} \\in A \\setminus U$.} \\\\
+                  \\text{So $B_r(\\mathbf{y}) \\subseteq A \\setminus U$. Thus $A \\setminus U$ is open.}`,
+      },
+      {
+        title: "Proof of (⇒): conclusion",
+        content: `\\text{Since $A$ is connected, $U$ and $A \\setminus U$ are open and disjoint,} \\\\
+                  \\text{$A = U \\cup (A \\setminus U)$, and $U \\neq \\emptyset$,} \\\\
+                  \\text{we must have $A \\setminus U = \\emptyset$, i.e. $A = U$.} \\\\
+                  \\text{So every point of $A$ is joined to $\\mathbf{a}$ by a path in $A$.} \\\\
+                  \\text{Given $\\mathbf{b}, \\mathbf{c} \\in A$, reverse the path from $\\mathbf{a}$ to $\\mathbf{b}$ and} \\\\
+                  \\text{[[theorem 51|concatenate]] with the path from $\\mathbf{a}$ to $\\mathbf{c}$.} \\\\
+                  \\text{Hence, $A$ is path-connected.} \\ \\blacksquare`,
+      },
+    ],
+  },
   // Template:
   // {
   //   kind: "Lemma", // optional: "Theorem" (default), "Lemma", "Corollary", or "Proposition"

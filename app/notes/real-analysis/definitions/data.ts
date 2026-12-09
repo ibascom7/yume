@@ -831,6 +831,135 @@ export const definitions: Definition[] = [
                  \\text{As such, strictly monotone functions have an} \\\\
                  \\text{inverse $f^{-1} : f(I) \\to I$.}`,
   },
+  {
+    number: 39,
+    chapter: 5,
+    section: 8,
+    term: "Not Connected (Disconnected)",
+    definition: `\\text{A set $A \\subseteq \\mathbb{R}^n$ is not connected if there are sets} \\\\
+                 \\text{$U, V \\subseteq \\mathbb{R}^n$ s.t. the following hold.} \\\\
+                 \\text{1) $U \\cap V = \\emptyset$ ($U, V$ are disjoint),} \\\\
+                 \\text{2) $U, V$ are [[definition 17|open]],} \\\\
+                 \\text{3) $A \\cap U \\neq \\emptyset$, $A \\cap V \\neq \\emptyset$,} \\\\
+                 \\text{4) $A \\subseteq U \\cup V$.}`,
+    examples: [
+      {
+        title: "[−1, 0] ∪ [3, 4] is not connected in ℝ",
+        content: `\\text{Let $A = [-1, 0] \\cup [3, 4]$.} \\\\
+                  \\text{Consider $U = (-2, 1)$ and $V = (2, 6)$.} \\\\
+                  \\text{$U$ and $V$ are open disjoint sets, satisfying (1) and (2).} \\\\
+                  \\text{For (3), observe} \\\\
+                  A \\cap U = [-1, 0] \\neq \\emptyset \\quad \\text{and} \\quad A \\cap V = [3, 4] \\neq \\emptyset. \\\\
+                  \\text{Finally,} \\\\
+                  A = [-1, 0] \\cup [3, 4] \\subseteq (-2, 1) \\cup (2, 6) = U \\cup V. \\\\
+                  \\text{Thus, $A$ is not connected.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    number: 40,
+    chapter: 5,
+    section: 8,
+    term: "Connected",
+    definition: `\\text{A set $A \\subseteq \\mathbb{R}^n$ is connected if $\\forall U, V \\subseteq \\mathbb{R}^n$ s.t.} \\\\
+                 \\text{1) $U \\cap V = \\emptyset$ ($U, V$ are disjoint),} \\\\
+                 \\text{2) $U, V$ are [[definition 17|open]],} \\\\
+                 \\text{3) $A \\subseteq U \\cup V$,} \\\\
+                 \\text{we have $A \\cap U = \\emptyset$ or $A \\cap V = \\emptyset$.}`,
+  },
+  {
+    number: 41,
+    chapter: 5,
+    section: 8,
+    term: "Totally Disconnected",
+    definition: `\\text{A set $A \\subseteq \\mathbb{R}^n$ is totally disconnected if} \\\\
+                 \\text{$\\forall \\mathbf{x}, \\mathbf{y} \\in A$ with $\\mathbf{x} \\neq \\mathbf{y}$, $\\exists U, V \\subseteq \\mathbb{R}^n$ s.t.} \\\\
+                 \\text{1) $U \\cap V = \\emptyset$,} \\\\
+                 \\text{2) $U, V$ [[definition 17|open]],} \\\\
+                 \\text{3) $\\mathbf{x} \\in U$, $\\mathbf{y} \\in V$,} \\\\
+                 \\text{4) $A \\subseteq U \\cup V$.}`,
+    examples: [
+      {
+        title: "ℚ is totally disconnected",
+        content: `\\text{Let $x, y \\in \\mathbb{Q}$ with $x \\neq y$. WLOG $x < y$.} \\\\
+                  \\text{Choose an irrational $z \\in \\mathbb{R} \\setminus \\mathbb{Q}$ s.t. $z \\in (x, y)$} \\\\
+                  \\text{by density of irrationals.} \\\\
+                  \\text{Consider $U = (-\\infty, z)$ and $V = (z, \\infty)$.} \\\\
+                  \\text{Note $U \\cap V = (-\\infty, z) \\cap (z, \\infty) = \\emptyset$ and both are open.} \\\\
+                  \\text{Since $x < z$, $x \\in U$. Since $z < y$, $y \\in V$.} \\\\
+                  \\text{Finally, since $z \\notin \\mathbb{Q}$, $\\mathbb{Q} \\subseteq \\mathbb{R} \\setminus \\{z\\} = U \\cup V$.} \\\\
+                  \\text{Thus, $\\mathbb{Q}$ is totally disconnected.} \\ \\blacksquare`,
+      },
+      {
+        title: "A closed set that is totally disconnected",
+        content: `\\text{The [[definition 42|Cantor set]] $C$.} \\\\
+                  \\text{$C$ is [[definition 13|closed]] and [[theorem 45|totally disconnected]].}`,
+      },
+    ],
+  },
+  {
+    number: 42,
+    chapter: 5,
+    section: 8,
+    term: "Cantor Set",
+    definition: `\\text{Let $S_0 = [0, 1]$. For $j \\geq 1$, $S_j$ is obtained from $S_{j-1}$ by} \\\\
+                 \\text{removing the open middle third of each of its intervals:} \\\\
+                 S_1 = [0, \\tfrac{1}{3}] \\cup [\\tfrac{2}{3}, 1], \\\\
+                 S_2 = [0, \\tfrac{1}{9}] \\cup [\\tfrac{2}{9}, \\tfrac{1}{3}] \\cup [\\tfrac{2}{3}, \\tfrac{7}{9}] \\cup [\\tfrac{8}{9}, 1], \\ \\ldots \\\\
+                 \\text{So $S_j$ is a union of $2^j$ disjoint closed intervals of length $3^{-j}$.} \\\\
+                 \\text{The Cantor set is} \\\\
+                 C := \\bigcap_{j=0}^{\\infty} S_j. \\\\[1em]
+                 \\text{\\textit{Remark.} $C$ is [[definition 13|closed]], as an [[theorem 8|intersection of closed sets]].} \\\\
+                 \\text{The endpoints of the intervals of each $S_j$ are never removed,} \\\\
+                 \\text{so they belong to $C$.}`,
+  },
+  {
+    number: 43,
+    chapter: 5,
+    section: 8,
+    term: "Path-Connected",
+    definition: `\\text{A set $S \\subseteq \\mathbb{R}^n$ is path-connected if $\\forall \\mathbf{a}, \\mathbf{b} \\in S$,} \\\\
+                 \\text{$\\exists$ a [[definition 37|path]] $\\gamma$ in $S$ from $\\mathbf{a}$ to $\\mathbf{b}$.} \\\\[1em]
+                 \\text{\\textit{Remark.} The interval $[0, 1]$ is connected by a [[theorem 46|thm]].} \\\\
+                 \\text{Therefore, $\\gamma([0, 1])$ is connected because $\\gamma$ is cts} \\\\
+                 \\text{and $[0, 1]$ is connected ([[theorem 47|thm]]).} \\\\
+                 \\text{That is, every path is a connected set.} \\\\[1em]
+                 \\text{\\textit{Remark.}} \\\\
+                 \\{\\text{Convex Sets}\\} \\subseteq \\{\\text{Path-Connected Sets}\\} \\\\
+                 \\subseteq \\{\\text{Connected Sets}\\}. \\\\
+                 \\text{(See the examples below and this [[theorem 50|thm]].)}`,
+    examples: [
+      {
+        title: "ℝⁿ is path-connected, and thus, connected",
+        content: `\\text{Let $\\mathbf{a}, \\mathbf{b} \\in \\mathbb{R}^n$. The path $\\gamma : [0, 1] \\to \\mathbb{R}^n$ given by} \\\\
+                  \\gamma(t) = t\\mathbf{b} + (1 - t)\\mathbf{a} \\\\
+                  \\text{is cts and is such that $\\gamma(0) = \\mathbf{a}$ and $\\gamma(1) = \\mathbf{b}$.} \\\\
+                  \\text{So $\\mathbb{R}^n$ is path-connected, and thus, [[theorem 50|connected]].} \\ \\blacksquare`,
+      },
+      {
+        title: "Convex sets are path-connected",
+        content: `\\text{$A \\subseteq \\mathbb{R}^n$ is convex if any straight line segment between} \\\\
+                  \\text{two points in the set belongs to the set. That is,} \\\\
+                  \\forall \\mathbf{a}, \\mathbf{b} \\in A,\\ \\forall t \\in [0, 1],\\ t\\mathbf{b} + (1 - t)\\mathbf{a} \\in A. \\\\
+                  \\text{So $\\gamma(t) = t\\mathbf{b} + (1 - t)\\mathbf{a}$ is a path in $A$ from $\\mathbf{a}$ to $\\mathbf{b}$.} \\\\
+                  \\text{So $A$ is path-connected.} \\ \\blacksquare`,
+      },
+      {
+        title: "Josh's Theorem: the doughnut",
+        content: `\\text{The doughnut $D = \\{\\mathbf{x} \\in \\mathbb{R}^2 : 1 \\leq \\|\\mathbf{x}\\| \\leq 2\\}$ is not convex} \\\\
+                  \\text{but is path-connected.} \\\\[1em]
+                  \\text{Not convex: $(2, 0), (-2, 0) \\in D$, but the midpoint of the} \\\\
+                  \\text{segment between them is $(0, 0) \\notin D$.} \\\\[0.5em]
+                  \\text{Path-connected: let $\\mathbf{a}, \\mathbf{b} \\in D$ and write them in polar form,} \\\\
+                  \\mathbf{a} = r_1 (\\cos\\theta_1, \\sin\\theta_1), \\quad \\mathbf{b} = r_2 (\\cos\\theta_2, \\sin\\theta_2), \\\\
+                  \\text{with $r_1, r_2 \\in [1, 2]$. For $t \\in [0, 1]$ let} \\\\
+                  r(t) = (1 - t) r_1 + t r_2, \\quad \\theta(t) = (1 - t)\\theta_1 + t\\theta_2, \\\\
+                  \\gamma(t) = r(t) (\\cos\\theta(t), \\sin\\theta(t)). \\\\
+                  \\text{$\\gamma$ is cts, $\\gamma(0) = \\mathbf{a}$, $\\gamma(1) = \\mathbf{b}$, and} \\\\
+                  \\text{$\\|\\gamma(t)\\| = r(t) \\in [1, 2]$, so $\\gamma(t) \\in D$.} \\ \\blacksquare`,
+      },
+    ],
+  },
   // Template:
   // {
   //   number: 1,
