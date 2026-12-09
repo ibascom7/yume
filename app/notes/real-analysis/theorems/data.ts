@@ -2063,7 +2063,7 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 8,
     title: "Every Point of the Cantor Set is a Limit of Other Points",
-    statement: `\\text{Every point in the [[definition 42|Cantor set]] $C$ is a limit of a} \\\\
+    statement: `\\text{Every point in the Cantor set $C$ is a limit of a} \\\\
                 \\text{sequence of other points in $C$.}`,
     proof: [
       {
@@ -2096,7 +2096,7 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 8,
     title: "The Cantor Set is Totally Disconnected",
-    statement: `\\text{The [[definition 42|Cantor set]] $C$ is [[definition 41|totally disconnected]].}`,
+    statement: `\\text{The Cantor set $C$ is totally disconnected.}`,
     proof: [
       {
         title: "Recall",
@@ -2124,7 +2124,7 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 8,
     title: "Connected Subsets of ℝ are Exactly the Intervals",
-    statement: `\\text{Any interval $I \\subseteq \\mathbb{R}$ is [[definition 40|connected]].} \\\\
+    statement: `\\text{Any interval $I \\subseteq \\mathbb{R}$ is connected.} \\\\
                 \\text{Conversely, any connected set in $\\mathbb{R}$ is an interval.}`,
     proof: [
       {
@@ -2139,7 +2139,7 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 8,
     title: "Continuous Image of a Connected Set",
-    statement: `\\text{Let $S \\subseteq \\mathbb{R}^n$ be [[definition 40|connected]] and $f : S \\to \\mathbb{R}^m$ be continuous.} \\\\
+    statement: `\\text{Let $S \\subseteq \\mathbb{R}^n$ be connected and $f : S \\to \\mathbb{R}^m$ be continuous.} \\\\
                 \\text{Then $f(S)$ is connected.}`,
     proof: [
       {
@@ -2176,7 +2176,7 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 8,
     title: "IVT in ℝⁿ for Connected Sets",
-    statement: `\\text{Let $S \\subseteq \\mathbb{R}^n$ be [[definition 40|connected]] and $f : S \\to \\mathbb{R}$ be continuous.} \\\\
+    statement: `\\text{Let $S \\subseteq \\mathbb{R}^n$ be connected and $f : S \\to \\mathbb{R}$ be continuous.} \\\\
                 \\text{Let $\\mathbf{a}, \\mathbf{b} \\in S$ and $L \\in \\mathbb{R}$ s.t. $f(\\mathbf{a}) < L < f(\\mathbf{b})$.} \\\\
                 \\text{Then $\\exists \\mathbf{c} \\in S$ s.t. $f(\\mathbf{c}) = L$.}`,
     proof: [
@@ -2205,12 +2205,12 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 8,
     title: "Path-Connected Implies Connected",
-    statement: `\\text{Every [[definition 43|path-connected]] set is [[definition 40|connected]].}`,
+    statement: `\\text{Every path-connected set is connected.}`,
     proof: [
       {
         title: "Recall",
         content: `\\text{1) } [[definition 39|Not connected]] \\\\
-                  \\text{2) } [[definition 43|Path-connected]] \\\\
+                  \\text{2) } [[definition 44|Path-connected]] \\\\
                   \\text{3) } [[theorem 46|Intervals are connected]] \\\\
                   \\text{4) } [[theorem 47|Continuous image of a connected set]]`,
       },
@@ -2276,7 +2276,7 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 8,
     title: "Connected iff Path-Connected in ℝ",
-    statement: `\\text{$A \\subseteq \\mathbb{R}$ is [[definition 40|connected]] iff $A$ is [[definition 43|path-connected]].} \\\\
+    statement: `\\text{$A \\subseteq \\mathbb{R}$ is connected iff $A$ is path-connected.} \\\\
                 \\text{That is, $A \\subseteq \\mathbb{R}$ is an interval iff $A$ is path-connected.}`,
     proof: [
       {
@@ -2307,13 +2307,13 @@ export const theorems: Theorem[] = [
     chapter: 5,
     section: 8,
     title: "Open Connected Sets are Path-Connected",
-    statement: `\\text{Let $A \\subseteq \\mathbb{R}^n$ be [[definition 17|open]].} \\\\
-                \\text{$A$ is [[definition 40|connected]] iff $A$ is [[definition 43|path-connected]].}`,
+    statement: `\\text{Let $A \\subseteq \\mathbb{R}^n$ be open.} \\\\
+                \\text{$A$ is connected iff $A$ is path-connected.}`,
     proof: [
       {
         title: "Recall",
         content: `\\text{1) } [[definition 40|Connected]] \\\\
-                  \\text{2) } [[definition 43|Path-connected]] \\\\
+                  \\text{2) } [[definition 44|Path-connected]] \\\\
                   \\text{3) } [[definition 17|Open]]\\text{, } [[definition 16|the ball]] \\\\
                   \\text{4) } [[theorem 50|Path-connected implies connected]] \\\\
                   \\text{5) } [[theorem 51|Concatenation of paths]]`,
@@ -2323,68 +2323,58 @@ export const theorems: Theorem[] = [
         content: `\\text{By [[theorem 50|previous theorem]].} \\ \\blacksquare`,
       },
       {
-        title: "Proof of (⇒): setup",
-        content: `\\text{Suppose $A$ is connected. WTS $A$ is path-connected.} \\\\
+        title: "Proof of (⇒)",
+        content: `\\text{Suppose $A$ is connected. WTS $A$ is path connected.} \\\\
                   \\text{That is, WTS $\\forall \\mathbf{a}, \\mathbf{b} \\in A$ $\\exists$ a path $\\gamma : [0, 1] \\to A$} \\\\
                   \\text{s.t. $\\gamma(0) = \\mathbf{a}$ and $\\gamma(1) = \\mathbf{b}$.} \\\\
-                  \\text{If $A = \\emptyset$ there is nothing to show.} \\\\
-                  \\text{So suppose $A \\neq \\emptyset$ and take $\\mathbf{a} \\in A$. Consider} \\\\
-                  U = \\{\\mathbf{b} \\in A : \\exists \\text{ a path in $A$ from $\\mathbf{a}$ to $\\mathbf{b}$}\\}. \\\\
-                  \\text{It suffices to show $A = U$, by [[theorem 51|concatenation]].} \\\\ \\ \\\\
+                  \\text{Since $A \\neq \\emptyset$, take $\\mathbf{a} \\in A$. Consider} \\\\
+                  U = \\{\\mathbf{b} \\in A : \\exists \\text{ path } \\gamma : [0, 1] \\to A \\\\
+                  \\qquad \\text{s.t. } \\gamma(0) = \\mathbf{a} \\text{ and } \\gamma(1) = \\mathbf{b}\\}. \\\\
+                  \\text{It suffices to show $A = U$.} \\\\ \\ \\\\
                   \\text{Note that since $A$ is [[definition 40|connected]], $\\forall$ open disjoint $V, W$} \\\\
                   \\text{s.t. $A \\subseteq V \\cup W$, we either have $A \\cap V = \\emptyset$ or $A \\cap W = \\emptyset$.} \\\\
                   \\text{Well, $U$ and $A \\setminus U$ are disjoint and $A = U \\cup (A \\setminus U)$.} \\\\
                   \\text{Note $\\mathbf{a} \\in U$ because $\\sigma : [0, 1] \\to A$ given by $\\sigma(t) = \\mathbf{a}$} \\\\
-                  \\text{is cts with $\\sigma(0) = \\mathbf{a}$ and $\\sigma(1) = \\mathbf{a}$,} \\\\
+                  \\text{is cts and $\\sigma(0) = \\mathbf{a}$ and $\\sigma(1) = \\mathbf{a}$,} \\\\
                   \\text{and so is a path from $\\mathbf{a}$ to $\\mathbf{a}$. So $U \\neq \\emptyset$.} \\\\
                   \\text{Therefore, we WTS $U$ and $A \\setminus U$ are open,} \\\\
-                  \\text{so that we force $A \\setminus U = \\emptyset$ and $A = U$.}`,
-      },
-      {
-        title: "Proof of (⇒): U is open",
-        content: `\\text{We show $\\forall \\mathbf{y} \\in U$, $\\exists r > 0$, $\\mathbf{z} \\in B_r(\\mathbf{y}) \\implies \\mathbf{z} \\in U$.} \\\\
+                  \\text{so that we force $A \\setminus U = \\emptyset$ and $A = U$.} \\\\ \\ \\\\
+                  \\text{To show $U$ is open, we show} \\\\
+                  \\forall \\mathbf{y} \\in U,\\ \\exists r > 0,\\ \\mathbf{z} \\in B_r(\\mathbf{y}) \\implies \\mathbf{z} \\in U. \\\\
                   \\text{Let $\\mathbf{y} \\in U \\subseteq A$.} \\\\
                   \\text{$\\exists r > 0$ s.t. $B_r(\\mathbf{y}) \\subseteq A$, since $A$ is open.} \\\\
                   \\text{Let $\\mathbf{z} \\in B_r(\\mathbf{y})$.} \\\\
-                  \\text{Since $\\mathbf{y} \\in U$, $\\exists$ a path $\\xi_1 : [0, 1] \\to A$ from $\\mathbf{a}$ to $\\mathbf{y}$,} \\\\
-                  \\text{i.e. $\\xi_1(0) = \\mathbf{a}$ and $\\xi_1(1) = \\mathbf{y}$.} \\\\
-                  \\text{Consider $\\xi_2 : [0, 1] \\to A$ given by} \\\\
-                  \\xi_2(t) = t\\mathbf{z} + (1 - t)\\mathbf{y}. \\\\
-                  \\text{Note $\\xi_2(0) = \\mathbf{y}$, $\\xi_2(1) = \\mathbf{z}$, and $\\xi_2$ is cts.} \\\\
-                  \\text{Also $\\xi_2(t) \\in B_r(\\mathbf{y}) \\subseteq A$, since balls are convex.} \\\\
-                  \\text{So $\\xi_2$ is a path in $A$ from $\\mathbf{y}$ to $\\mathbf{z}$.} \\\\
-                  \\text{By a [[theorem 51|previous remark]], the concatenation $h_1 : [0, 1] \\to A$,} \\\\
-                  h_1(t) = \\begin{cases} \\xi_1(2t), & 0 \\leq t \\leq \\frac{1}{2}, \\\\ \\xi_2(2t - 1), & \\frac{1}{2} \\leq t \\leq 1, \\end{cases} \\\\
+                  \\text{Since $\\mathbf{a} \\in U$ and $\\mathbf{y} \\in U$, $\\exists$ a path $\\xi_1 : [0, 1] \\to A$} \\\\
+                  \\text{s.t. $\\xi_1(0) = \\mathbf{a}$ and $\\xi_1(1) = \\mathbf{y}$ from $\\mathbf{a}$ to $\\mathbf{y}$.} \\\\
+                  \\text{Consider $\\xi_2 : [0, 1] \\to A$ given by $\\xi_2(t) = t\\mathbf{z} + (1 - t)\\mathbf{y}$.} \\\\
+                  \\text{Note $\\xi_2(0) = \\mathbf{y}$, $\\xi_2(1) = \\mathbf{z}$, and $\\xi_2$ is cts} \\\\
+                  \\text{(and $\\xi_2(t) \\in B_r(\\mathbf{y}) \\subseteq A$ since balls are [[definition 43|convex]]).} \\\\
+                  \\text{So $\\xi_2$ is a path from $\\mathbf{y}$ to $\\mathbf{z}$.} \\\\
+                  \\text{By a [[theorem 51|previous remark]], the concatenation} \\\\
+                  \\text{$h_1 : [0, 1] \\to A$ given by} \\\\
+                  h_1(t) = \\begin{cases} \\xi_1(2t), & 0 \\leq t \\leq \\frac{1}{2}, \\\\ \\xi_2(2t - 1), & \\frac{1}{2} \\leq t \\leq 1 \\end{cases} \\\\
                   \\text{is a path from $\\mathbf{a}$ to $\\mathbf{z}$.} \\\\
-                  \\text{So $\\mathbf{z} \\in U$. Therefore $U$ is open.}`,
-      },
-      {
-        title: "Proof of (⇒): A ∖ U is open",
-        content: `\\text{We check $\\forall \\mathbf{y} \\in A \\setminus U$, $\\exists r > 0$, $B_r(\\mathbf{y}) \\subseteq A \\setminus U$.} \\\\
+                  \\text{So $\\mathbf{z} \\in U$. Therefore $U$ is open.} \\\\ \\ \\\\
+                  \\text{We now show $A \\setminus U$ is open by checking if} \\\\
+                  \\forall \\mathbf{y} \\in A \\setminus U,\\ \\exists r > 0,\\ B_r(\\mathbf{y}) \\subseteq A \\setminus U. \\\\
                   \\text{Let $\\mathbf{y} \\in A \\setminus U$. Then $\\mathbf{y} \\in A$.} \\\\
                   \\text{$A$ is open so $\\exists r > 0$, $B_r(\\mathbf{y}) \\subseteq A$.} \\\\
                   \\text{BWOC suppose $\\exists \\mathbf{z} \\in B_r(\\mathbf{y})$ s.t. $\\mathbf{z} \\in U$.} \\\\
-                  \\text{Since $\\mathbf{z} \\in U$, $\\exists$ a path $\\varphi_1 : [0, 1] \\to A$ from $\\mathbf{a}$ to $\\mathbf{z}$.} \\\\
-                  \\text{Define $\\varphi_2 : [0, 1] \\to A$ by} \\\\
-                  \\varphi_2(t) = t\\mathbf{y} + (1 - t)\\mathbf{z}. \\\\
-                  \\text{Note $\\varphi_2(0) = \\mathbf{z}$, $\\varphi_2(1) = \\mathbf{y}$, and $\\varphi_2$ is cts.} \\\\
-                  \\text{Also $\\varphi_2(t) \\in B_r(\\mathbf{y}) \\subseteq A$, since balls are convex.} \\\\
-                  \\text{So $\\varphi_2$ is a path in $A$ from $\\mathbf{z}$ to $\\mathbf{y}$.} \\\\
-                  \\text{Similarly to before, the concatenation $h_2 : [0, 1] \\to A$,} \\\\
+                  \\text{Since $\\mathbf{z} \\in U$ and $\\mathbf{a} \\in U$, $\\exists$ a path $\\varphi_1 : [0, 1] \\to A$} \\\\
+                  \\text{from $\\mathbf{a}$ to $\\mathbf{z}$.} \\\\
+                  \\text{Define $\\varphi_2 : [0, 1] \\to A$ by $\\varphi_2(t) = t\\mathbf{y} + (1 - t)\\mathbf{z}$.} \\\\
+                  \\text{Note $\\varphi_2(0) = \\mathbf{z}$, $\\varphi_2(1) = \\mathbf{y}$, and $\\varphi_2$ is cts} \\\\
+                  \\text{(and $\\varphi_2(t) \\in B_r(\\mathbf{y}) \\subseteq A$ since balls are [[definition 43|convex]]).} \\\\
+                  \\text{So $\\varphi_2$ is a path from $\\mathbf{z}$ to $\\mathbf{y}$.} \\\\
+                  \\text{Similarly to before, we have the concatenation} \\\\
+                  \\text{$h_2 : [0, 1] \\to A$ given by} \\\\
                   h_2(t) = \\begin{cases} \\varphi_1(2t), & 0 \\leq t \\leq \\frac{1}{2}, \\\\ \\varphi_2(2t - 1), & \\frac{1}{2} \\leq t \\leq 1, \\end{cases} \\\\
-                  \\text{is a path from $\\mathbf{a}$ to $\\mathbf{y}$.} \\\\
+                  \\text{which is a path from $\\mathbf{a}$ to $\\mathbf{y}$.} \\\\
                   \\text{So $\\mathbf{y} \\in U$, which contradicts $\\mathbf{y} \\in A \\setminus U$.} \\\\
-                  \\text{So $B_r(\\mathbf{y}) \\subseteq A \\setminus U$. Thus $A \\setminus U$ is open.}`,
-      },
-      {
-        title: "Proof of (⇒): conclusion",
-        content: `\\text{Since $A$ is connected, $U$ and $A \\setminus U$ are open and disjoint,} \\\\
-                  \\text{$A = U \\cup (A \\setminus U)$, and $U \\neq \\emptyset$,} \\\\
-                  \\text{we must have $A \\setminus U = \\emptyset$, i.e. $A = U$.} \\\\
-                  \\text{So every point of $A$ is joined to $\\mathbf{a}$ by a path in $A$.} \\\\
-                  \\text{Given $\\mathbf{b}, \\mathbf{c} \\in A$, reverse the path from $\\mathbf{a}$ to $\\mathbf{b}$ and} \\\\
-                  \\text{[[theorem 51|concatenate]] with the path from $\\mathbf{a}$ to $\\mathbf{c}$.} \\\\
-                  \\text{Hence, $A$ is path-connected.} \\ \\blacksquare`,
+                  \\text{Thus $A \\setminus U$ is open.} \\\\ \\ \\\\
+                  \\text{Finally, since $A$ is connected, $U$ is open, and $A \\setminus U$ is open,} \\\\
+                  \\text{and $U \\neq \\emptyset$, we must have $A = U$ by an earlier argument.} \\\\
+                  \\text{Hence, $A$ is path connected.} \\ \\blacksquare`,
       },
     ],
   },

@@ -917,6 +917,28 @@ export const definitions: Definition[] = [
     number: 43,
     chapter: 5,
     section: 8,
+    term: "Convex",
+    definition: `\\text{A set $A \\subseteq \\mathbb{R}^n$ is convex if} \\\\
+                 \\forall \\mathbf{a}, \\mathbf{b} \\in A,\\ \\forall t \\in [0, 1],\\ t\\mathbf{b} + (1 - t)\\mathbf{a} \\in A. \\\\
+                 \\text{That is, the straight line segment between any two points} \\\\
+                 \\text{in $A$ belongs to $A$.}`,
+    examples: [
+      {
+        title: "Balls are convex (Isaiah Original)",
+        content: `\\text{Let $\\mathbf{y} \\in \\mathbb{R}^n$ and $r > 0$. We show the [[definition 16|ball]] $B_r(\\mathbf{y})$ is convex.} \\\\
+                  \\text{Let $\\mathbf{a}, \\mathbf{b} \\in B_r(\\mathbf{y})$ and $t \\in [0, 1]$.} \\\\
+                  \\text{By the [[theorem 3|triangle inequality]],} \\\\
+                  \\begin{aligned} \\|t\\mathbf{b} + (1 - t)\\mathbf{a} - \\mathbf{y}\\| &= \\|t(\\mathbf{b} - \\mathbf{y}) + (1 - t)(\\mathbf{a} - \\mathbf{y})\\| \\\\
+                  &\\leq t\\|\\mathbf{b} - \\mathbf{y}\\| + (1 - t)\\|\\mathbf{a} - \\mathbf{y}\\| \\\\
+                  &< tr + (1 - t)r = r. \\end{aligned} \\\\
+                  \\text{So $t\\mathbf{b} + (1 - t)\\mathbf{a} \\in B_r(\\mathbf{y})$.} \\ \\blacksquare`,
+      },
+    ],
+  },
+  {
+    number: 44,
+    chapter: 5,
+    section: 8,
     term: "Path-Connected",
     definition: `\\text{A set $S \\subseteq \\mathbb{R}^n$ is path-connected if $\\forall \\mathbf{a}, \\mathbf{b} \\in S$,} \\\\
                  \\text{$\\exists$ a [[definition 37|path]] $\\gamma$ in $S$ from $\\mathbf{a}$ to $\\mathbf{b}$.} \\\\[1em]
@@ -925,7 +947,7 @@ export const definitions: Definition[] = [
                  \\text{and $[0, 1]$ is connected ([[theorem 47|thm]]).} \\\\
                  \\text{That is, every path is a connected set.} \\\\[1em]
                  \\text{\\textit{Remark.}} \\\\
-                 \\{\\text{Convex Sets}\\} \\subseteq \\{\\text{Path-Connected Sets}\\} \\\\
+                 \\{\\text{[[definition 43|Convex]] Sets}\\} \\subseteq \\{\\text{Path-Connected Sets}\\} \\\\
                  \\subseteq \\{\\text{Connected Sets}\\}. \\\\
                  \\text{(See the examples below and this [[theorem 50|thm]].)}`,
     examples: [
@@ -938,15 +960,17 @@ export const definitions: Definition[] = [
       },
       {
         title: "Convex sets are path-connected",
-        content: `\\text{$A \\subseteq \\mathbb{R}^n$ is convex if any straight line segment between} \\\\
-                  \\text{two points in the set belongs to the set. That is,} \\\\
-                  \\forall \\mathbf{a}, \\mathbf{b} \\in A,\\ \\forall t \\in [0, 1],\\ t\\mathbf{b} + (1 - t)\\mathbf{a} \\in A. \\\\
-                  \\text{So $\\gamma(t) = t\\mathbf{b} + (1 - t)\\mathbf{a}$ is a path in $A$ from $\\mathbf{a}$ to $\\mathbf{b}$.} \\\\
+        content: `\\text{$A \\subseteq \\mathbb{R}^n$ is [[definition 43|convex]] if any straight line segment} \\\\
+                  \\text{between two points in the set belongs to the set.} \\\\
+                  \\text{Let $\\mathbf{a}, \\mathbf{b} \\in A$. Then $\\gamma : [0, 1] \\to A$ given by} \\\\
+                  \\gamma(t) = t\\mathbf{b} + (1 - t)\\mathbf{a} \\\\
+                  \\text{is cts with $\\gamma(0) = \\mathbf{a}$ and $\\gamma(1) = \\mathbf{b}$,} \\\\
+                  \\text{so it is a path in $A$ from $\\mathbf{a}$ to $\\mathbf{b}$.} \\\\
                   \\text{So $A$ is path-connected.} \\ \\blacksquare`,
       },
       {
         title: "Josh's Theorem: the doughnut",
-        content: `\\text{The doughnut $D = \\{\\mathbf{x} \\in \\mathbb{R}^2 : 1 \\leq \\|\\mathbf{x}\\| \\leq 2\\}$ is not convex} \\\\
+        content: `\\text{The doughnut $D = \\{\\mathbf{x} \\in \\mathbb{R}^2 : 1 \\leq \\|\\mathbf{x}\\| \\leq 2\\}$ is not [[definition 43|convex]]} \\\\
                   \\text{but is path-connected.} \\\\[1em]
                   \\text{Not convex: $(2, 0), (-2, 0) \\in D$, but the midpoint of the} \\\\
                   \\text{segment between them is $(0, 0) \\notin D$.} \\\\[0.5em]
