@@ -216,7 +216,7 @@ export const definitions: Definition[] = [
     number: 16,
     chapter: 4,
     section: 3,
-    term: "Ball",
+    term: "The Ball",
     definition: `\\text{The ball about } \\mathbf{a} \\in \\mathbb{R}^n \\text{ of radius } r \\text{ is the set} \\\\
                  B_r(\\mathbf{a}) := \\{ \\mathbf{x} \\in \\mathbb{R}^n \\mid \\lVert \\mathbf{x} - \\mathbf{a} \\rVert < r \\}.`,
   },
@@ -316,7 +316,7 @@ export const definitions: Definition[] = [
     number: 21,
     chapter: 4,
     section: 4,
-    term: "Cube",
+    term: "The Cube",
     definition: `\\text{The set} \\\\
                  \\begin{aligned}
                    [a, b]^n &= [a, b] \\times \\cdots \\times [a, b] \\quad n\\text{-times} \\\\
