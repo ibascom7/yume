@@ -2336,7 +2336,7 @@ export const theorems: Theorem[] = [
                   \\text{Well, $U$ and $A \\setminus U$ are disjoint and $A = U \\cup (A \\setminus U)$.} \\\\
                   \\text{Note $\\mathbf{a} \\in U$ because $\\sigma : [0, 1] \\to A$ given by $\\sigma(t) = \\mathbf{a}$} \\\\
                   \\text{is cts and $\\sigma(0) = \\mathbf{a}$ and $\\sigma(1) = \\mathbf{a}$,} \\\\
-                  \\text{and so is a path from $\\mathbf{a}$ to $\\mathbf{a}$. So $U \\neq \\emptyset$.} \\\\
+                  \\text{and so is a path from $\\mathbf{a}$ to $\\mathbf{a}$. So $A \\cap U \\neq \\emptyset$.} \\\\
                   \\text{Therefore, we WTS $U$ and $A \\setminus U$ are open,} \\\\
                   \\text{so that we force $A \\setminus U = \\emptyset$ and $A = U$.} \\\\ \\ \\\\
                   \\text{To show $U$ is open, we show} \\\\
@@ -2373,7 +2373,7 @@ export const theorems: Theorem[] = [
                   \\text{So $\\mathbf{y} \\in U$, which contradicts $\\mathbf{y} \\in A \\setminus U$.} \\\\
                   \\text{Thus $A \\setminus U$ is open.} \\\\ \\ \\\\
                   \\text{Finally, since $A$ is connected, $U$ is open, and $A \\setminus U$ is open,} \\\\
-                  \\text{and $U \\neq \\emptyset$, we must have $A = U$ by an earlier argument.} \\\\
+                  \\text{and $A \\cap U \\neq \\emptyset$, we must have $A = U$ by an earlier argument.} \\\\
                   \\text{Hence, $A$ is path connected.} \\ \\blacksquare`,
       },
     ],
