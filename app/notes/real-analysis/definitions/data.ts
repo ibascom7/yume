@@ -983,19 +983,19 @@ export const definitions: Definition[] = [
                   \\text{WTS $\\forall \\mathbf{a}, \\mathbf{b} \\in D$, $\\exists$ a path $\\gamma : [0, 1] \\to D$} \\\\
                   \\text{s.t. $\\gamma(0) = \\mathbf{a}$ and $\\gamma(1) = \\mathbf{b}$.} \\\\
                   \\text{Let $\\mathbf{a}, \\mathbf{b} \\in D$. In polar form,} \\\\
-                  \\mathbf{a} = r_1 (\\cos\\theta_1, \\sin\\theta_1), \\quad \\mathbf{b} = r_2 (\\cos\\theta_2, \\sin\\theta_2), \\\\
-                  \\text{where $r_1 = \\|\\mathbf{a}\\| \\in [1, 2]$ and $r_2 = \\|\\mathbf{b}\\| \\in [1, 2]$.} \\\\
+                  \\mathbf{a} = \\varphi_1 (\\cos\\theta_1, \\sin\\theta_1), \\quad \\mathbf{b} = \\varphi_2 (\\cos\\theta_2, \\sin\\theta_2), \\\\
+                  \\text{where $\\varphi_1 = \\|\\mathbf{a}\\| \\in [1, 2]$ and $\\varphi_2 = \\|\\mathbf{b}\\| \\in [1, 2]$.} \\\\
                   \\text{Consider $\\gamma : [0, 1] \\to \\mathbb{R}^2$ given by} \\\\
-                  \\gamma(t) = r(t) (\\cos\\theta(t), \\sin\\theta(t)), \\\\
-                  \\text{where $r(t) = (1 - t) r_1 + t r_2$ and $\\theta(t) = (1 - t)\\theta_1 + t\\theta_2$.} \\\\
+                  \\gamma(t) = \\varphi(t) (\\cos\\theta(t), \\sin\\theta(t)), \\\\
+                  \\text{where $\\varphi(t) = (1 - t) \\varphi_1 + t \\varphi_2$ and $\\theta(t) = (1 - t)\\theta_1 + t\\theta_2$.} \\\\
                   \\text{Note $\\gamma$ is cts, since it is a composition and} \\\\
                   \\text{multiplication of cts functions.} \\\\
-                  \\text{Also, $\\gamma(0) = r_1 (\\cos\\theta_1, \\sin\\theta_1) = \\mathbf{a}$} \\\\
-                  \\text{and $\\gamma(1) = r_2 (\\cos\\theta_2, \\sin\\theta_2) = \\mathbf{b}$.} \\\\
+                  \\text{Also, $\\gamma(0) = \\varphi_1 (\\cos\\theta_1, \\sin\\theta_1) = \\mathbf{a}$} \\\\
+                  \\text{and $\\gamma(1) = \\varphi_2 (\\cos\\theta_2, \\sin\\theta_2) = \\mathbf{b}$.} \\\\
                   \\text{We check that $\\gamma(t) \\in D$. Let $t \\in [0, 1]$. Well,} \\\\
-                  \\|\\gamma(t)\\| = r(t) = (1 - t) r_1 + t r_2, \\\\
-                  \\text{and since $1 \\leq r_1, r_2 \\leq 2$,} \\\\
-                  1 = (1 - t) + t \\leq (1 - t) r_1 + t r_2 \\leq 2(1 - t) + 2t = 2. \\\\
+                  \\|\\gamma(t)\\| = \\varphi(t) = (1 - t) \\varphi_1 + t \\varphi_2, \\\\
+                  \\text{and since $1 \\leq \\varphi_1, \\varphi_2 \\leq 2$,} \\\\
+                  1 = (1 - t) + t \\leq (1 - t) \\varphi_1 + t \\varphi_2 \\leq 2(1 - t) + 2t = 2. \\\\
                   \\text{So $\\gamma(t) \\in D$, and $\\gamma$ is a path in $D$ from $\\mathbf{a}$ to $\\mathbf{b}$.} \\\\
                   \\text{Hence, $D$ is path-connected.} \\ \\blacksquare`,
       },
