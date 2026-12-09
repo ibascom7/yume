@@ -1911,6 +1911,91 @@ export const theorems: Theorem[] = [
                   \\text{Therefore, $f$ has at most countably many discontinuities.} \\ \\blacksquare`,
       },
     ],
+    examples: [
+      {
+        title: "Countably infinitely many discontinuities on [0, 1]",
+        content: `\\text{Recall, $\\lfloor x \\rfloor$ is the largest integer less than or equal to $x$.} \\\\
+                  \\text{Define $f : [0, 1] \\to \\mathbb{R}$ by} \\\\
+                  f(x) = x + \\sum_{n=0}^{\\lfloor \\frac{1}{1-x} \\rfloor} 2^{-n} \\text{ for } x < 1, \\quad \\text{and } f(1) = 3. \\\\[1em]
+                  \\text{For $k \\in \\mathbb{N}$,} \\\\
+                  \\lfloor \\tfrac{1}{1-x} \\rfloor = k \\iff k \\leq \\tfrac{1}{1-x} < k + 1 \\iff x \\in [1 - \\tfrac{1}{k}, 1 - \\tfrac{1}{k+1}). \\\\
+                  \\text{So on $[1 - \\frac{1}{k}, 1 - \\frac{1}{k+1})$,} \\\\
+                  f(x) = x + \\sum_{n=0}^{k} 2^{-n} = x + 2 - 2^{-k}. \\\\
+                  \\text{$f$ is strictly increasing: $x$ is strictly increasing and} \\\\
+                  \\text{the sum only gets bigger as $x$ increases.} \\\\[1em]
+                  \\text{At $x_k = 1 - \\frac{1}{k+1}$ ($k \\geq 1$), i.e. $x = \\frac{1}{2}, \\frac{2}{3}, \\frac{3}{4}, \\ldots$:} \\\\
+                  f(x_k^-) = x_k + 2 - 2^{-k}, \\\\
+                  f(x_k) = f(x_k^+) = x_k + 2 - 2^{-(k+1)}, \\\\
+                  \\text{so at each $x_k$, $f$ has a jump of} \\\\
+                  J(x_k) = 2^{-k} - 2^{-(k+1)} = 2^{-(k+1)}. \\\\
+                  \\text{Between these points $f$ is $x$ plus a constant, so it is cts there.} \\\\
+                  \\text{At $1$: as $x \\to 1^-$, $k \\to \\infty$, so $f(x) \\to 1 + 2 = 3 = f(1)$,} \\\\
+                  \\text{and $f$ is cts at $1$.} \\\\[1em]
+                  \\text{Hence the discontinuities of $f$ are exactly $\\{\\frac{1}{2}, \\frac{2}{3}, \\frac{3}{4}, \\ldots\\}$,} \\\\
+                  \\text{which is countably infinite.} \\\\
+                  \\text{As in the proof above, the jumps add up to at most} \\\\
+                  \\text{$f(1) - f(0) = 3 - \\frac{3}{2} = \\frac{3}{2}$: indeed $\\sum_{k \\geq 1} 2^{-(k+1)} = \\frac{1}{2}$,} \\\\
+                  \\text{and the other $1$ comes from the $x$ term.}`,
+      },
+    ],
+  },
+  {
+    kind: "Theorem",
+    number: 41,
+    chapter: 5,
+    section: 7,
+    title: "Continuous Inverse of a Strictly Monotone Function",
+    statement: `\\text{Let } f : [a, b] \\to \\mathbb{R} \\text{ be a continuous strictly monotone function.} \\\\
+                \\text{Then } f \\text{ is injective and onto the closed interval from } f(a) \\text{ to } f(b), \\\\
+                \\text{and } f^{-1} \\text{ is also continuous and strictly monotone.}`,
+    proof: [
+      {
+        title: "Recall",
+        content: `\\text{1) } [[definition 38|Monotone]] \\text{ (and its remark)} \\\\
+                  \\text{2) } [[theorem 35|Continuous image of [a, b] is a closed interval]] \\\\
+                  \\text{3) } [[theorem 39|Monotone with dense range is continuous]]`,
+      },
+      {
+        title: "Proof",
+        content: `\\text{WLOG suppose $f$ is strictly increasing (otherwise consider $-f$).} \\\\
+                  \\text{By the [[definition 38|remark]], $f$ is injective and onto its image.} \\\\
+                  \\text{Since $f$ is cts, $f([a, b]) = [m, M]$ is a closed interval,} \\\\
+                  \\text{where $m$ and $M$ are the min and max of $f$ ([[theorem 35|Corollary 35]]).} \\\\
+                  \\text{Since $f$ is increasing, $m = f(a)$ and $M = f(b)$.} \\\\
+                  \\text{Thus, $f$ is bijective onto $[f(a), f(b)]$,} \\\\
+                  \\text{and $f^{-1} : [f(a), f(b)] \\to [a, b]$ exists.} \\\\ \\ \\\\
+                  \\text{Now we show $f^{-1}$ is strictly increasing.} \\\\
+                  \\text{Let $f(a) \\leq s < t \\leq f(b)$. WTS $f^{-1}(s) < f^{-1}(t)$.} \\\\
+                  \\text{BWOC suppose $f^{-1}(s) \\geq f^{-1}(t)$. Since $f$ is increasing,} \\\\
+                  s = f(f^{-1}(s)) \\geq f(f^{-1}(t)) = t, \\\\
+                  \\text{which contradicts $s < t$.} \\\\
+                  \\text{So $f^{-1}(s) < f^{-1}(t)$ and $f^{-1}$ is strictly increasing.} \\\\ \\ \\\\
+                  \\text{Finally, we show $f^{-1}$ is cts.} \\\\
+                  \\text{$f^{-1}$ is monotone on $[f(a), f(b)]$ and its range is all of} \\\\
+                  \\text{$[a, b] = [f^{-1}(f(a)), f^{-1}(f(b))]$, so it intersects every} \\\\
+                  \\text{nonempty open interval in $[a, b]$.} \\\\
+                  \\text{So by a [[theorem 39|previous corollary]], $f^{-1}$ is cts.} \\\\ \\ \\\\
+                  \\text{Hence, $f$ is bijective onto $[f(a), f(b)]$} \\\\
+                  \\text{and $f^{-1}$ is also cts and strictly increasing.} \\ \\blacksquare`,
+      },
+    ],
+    examples: [
+      {
+        title: "tan and arctan",
+        content: `\\text{Consider $f : (-\\frac{\\pi}{2}, \\frac{\\pi}{2}) \\to \\mathbb{R}$ with $x \\mapsto \\tan(x)$.} \\\\
+                  \\text{Note on larger domains, this is not monotone or} \\\\
+                  \\text{bijective by periodicity.} \\\\
+                  \\text{$f$ is cts and strictly increasing on $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$,} \\\\
+                  \\text{and thus, injective.} \\\\
+                  \\text{Observe} \\\\
+                  \\lim_{x \\to -\\pi/2^+} f(x) = -\\infty \\quad \\text{and} \\quad \\lim_{x \\to \\pi/2^-} f(x) = \\infty. \\\\
+                  \\text{So by [[theorem 34|IVT]], $f$ is onto $\\mathbb{R}$.} \\\\[1em]
+                  \\text{So there exists $g = \\arctan : \\mathbb{R} \\to (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$, the inverse of $f$,} \\\\
+                  \\text{that is bijective onto $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$ and strictly increasing.} \\\\
+                  \\text{$g$ is also cts: each $y \\in \\mathbb{R}$ lies in some $(\\tan(-c), \\tan(c))$ with} \\\\
+                  \\text{$0 < c < \\frac{\\pi}{2}$, and the theorem applies to $f$ on $[-c, c]$.}`,
+      },
+    ],
   },
   // Template:
   // {
